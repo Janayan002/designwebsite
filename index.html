@@ -91,7 +91,7 @@ h1 { margin: 0; font: 400 clamp(54px, 6.4vw, 94px)/0.95 var(--serif); letter-spa
 .card p { margin: 12px 0 0; font-size: 17px; line-height: 1.45; max-width: 36ch; }
 .card .tag { display: block; margin-top: 6px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .card figure { margin: 20px 0 0; position: relative; width: 100%; background: color-mix(in srgb, var(--rule) 50%, var(--paper)); overflow: hidden; }
-.card figure canvas, .card figure img { display: block; width: 100%; height: auto; }
+.card figure canvas, .card figure img, .card figure video { display: block; width: 100%; height: auto; }
 .card a.link h3 { display: inline; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
 .card a.link:hover h3 { background-size: 100% 1px; }
 .card a.link .arrow { font: 400 18px/1 var(--mono); color: var(--rose); margin-left: 6px; }
@@ -102,14 +102,14 @@ h1 { margin: 0; font: 400 clamp(54px, 6.4vw, 94px)/0.95 var(--serif); letter-spa
    Card order in the markup: figure, tag, h3, p. Tags are split on "·" into pills by the script. */
 .grid--feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 6vw, 88px) clamp(12px, 1.4vw, 20px); }
 .grid--feature .card figure { margin: 0; aspect-ratio: 3 / 2; border-radius: 12px; }
-.grid--feature .card figure img, .grid--feature .card figure canvas { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.grid--feature .card a.link:hover figure img { transform: scale(1.02); }
+.grid--feature .card figure img, .grid--feature .card figure canvas, .grid--feature .card figure video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.grid--feature .card a.link:hover figure img, .grid--feature .card a.link:hover figure video { transform: scale(1.02); }
 .grid--feature .card .tag { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 14px; }
 .grid--feature .card .tag span { padding: 7px 11px 6px; border-radius: 7px; background: #F1EFEC; color: var(--soft); font: 400 12.5px/1 var(--mono); }
 .grid--feature .card h3 { font-size: clamp(24px, 2.2vw, 32px); }
 .grid--feature .card p { margin-top: 8px; max-width: 44ch; color: var(--soft); }
 @media (max-width: 640px) { .grid--feature { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .grid--feature .card figure img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .grid--feature .card figure img, .grid--feature .card figure video { transition: none; } }
 
 /* about */
 .about { padding-block: 80px 96px; }
@@ -320,7 +320,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
       <article class="card">
         <!-- Case study page: tack/index.html (the older in-page <dialog id="g-tack"> below is no longer linked) -->
         <a class="link" href="tack/">
-          <figure><img src="tack/cover.jpg" width="1800" height="1200" loading="lazy" alt="Tack board titled painting artist research: a page of collected images and notes on the left, a live web page open beside it on the right"></figure>
+          <figure><video class="cover-video" src="tack/cover.mp4" poster="tack/cover-poster.jpg" width="1800" height="1200" muted loop playsinline preload="none" aria-label="Demo of Tack: a photo is dragged into place on a research board, a handwritten note is added, then the view zooms in on an image's source credit"></video></figure>
           <span class="tag">web app, browser extension · 2026 · case study</span>
           <h3>Tack</h3><span class="arrow">→</span>
           <p>a canvas for visual research: boards of images, links and notes, where every image keeps its source and the day you found it</p>
@@ -329,7 +329,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
       <article class="card">
         <!-- Case study page: gallery-guide/index.html (clickable prototype: gallery-guide/prototype/) -->
         <a class="link" href="gallery-guide/">
-          <figure><img src="gallery-guide/cover.jpg" width="1800" height="1200" loading="lazy" alt="Three Gallery Guide phone screens: the gallery home page, the camera finding a sculpture, and the artwork page"></figure>
+          <figure><video class="cover-video" src="gallery-guide/cover.mp4" poster="gallery-guide/cover-poster.jpg" width="1800" height="1200" muted loop playsinline preload="none" aria-label="Demo of the Gallery Guide prototype: the gallery home page, the camera finding a sculpture, its artwork page with the audio guide, then the artist and process tabs"></video></figure>
           <span class="tag">mobile app, UX research · 2026 · case study + prototype</span>
           <h3>Gallery Guide</h3><span class="arrow">→</span>
           <p>a phone guide for the WashU Sam Fox School Gallery: point your camera at an artwork to hear about it, meet the artist and see how it was made</p>
@@ -1463,6 +1463,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     dlg.addEventListener("scroll", mark, { passive: true });
     new MutationObserver(() => requestAnimationFrame(mark)).observe(dlg, { attributes: true, attributeFilter: ["open"] });
   });
+})();
+
+// Cover videos (tack/cover.mp4, gallery-guide/cover.mp4): play only while on screen.
+// With reduced motion turned on they stay on their poster image.
+(() => {
+  const vids = document.querySelectorAll("video.cover-video");
+  if (!vids.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) { vids.forEach(v => v.play().catch(() => {})); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: 0.25 });
+  vids.forEach(v => io.observe(v));
 })();
 </script>
 </body>
