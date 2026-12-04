@@ -12,7 +12,7 @@
 html, body { margin: 0; }
 [hidden] { display: none !important; }
 /* Layout: minimal paper page. Small name + nav header, a two-column landing (intro / live watercolor insect),
-   then the works index in three categories (Product / Web Design, Interactive Installations, Art Projects),
+   then the works index in four categories (Product / Web Design, Interactive Installations, Art Projects, Design Work),
    each a staggered column grid of cards (title, one line, image), then a short About.
    Single light look on purpose: watercolor and white pencil only read on paper. */
 :root {
@@ -292,7 +292,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
 
   <section class="works wrap" id="works" aria-label="Works">
     <!--
-      Projects are grouped into three categories; each <section class="cat"> has its own grid.
+      Projects are grouped into four categories; each <section class="cat"> has its own grid.
       To add a project: copy one <article class="card"> into the category it belongs to and edit it.
       To move a project: cut its <article> and paste it into another category's <div class="grid">.
       (Update the counts in the jump nav and the category header when you add or move one.)
@@ -303,7 +303,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     <nav class="jump" aria-label="Project categories">
       <a href="#design">Product / Web Design <span>4</span></a>
       <a href="#installations">Interactive Installations <span>2</span></a>
-      <a href="#art">Art Projects <span>10</span></a>
+      <a href="#art">Art Projects <span>8</span></a>
+      <a href="#graphic">Design Work <span>2</span></a>
     </nav>
 
     <section class="cat" id="design" aria-labelledby="design-h">
@@ -371,7 +372,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     </section>
 
     <section class="cat" id="art" aria-labelledby="art-h">
-      <header class="cat-head"><span class="cat-no">03</span><h2 id="art-h">Art Projects</h2><span class="cat-count">10 projects</span></header>
+      <header class="cat-head"><span class="cat-no">03</span><h2 id="art-h">Art Projects</h2><span class="cat-count">8 projects</span></header>
       <div class="grid">
       <article class="card">
         <a class="link" href="#g-streetrats" data-gallery="g-streetrats" aria-haspopup="dialog">
@@ -429,17 +430,23 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
           <figure><img src="art/forestpark/1.jpg" width="1800" height="1275" loading="lazy" alt="Trees at Forest Park"></figure>
         </a>
       </article>
+      </div>
+    </section>
+
+    <section class="cat" id="graphic" aria-labelledby="graphic-h">
+      <header class="cat-head"><span class="cat-no">04</span><h2 id="graphic-h">Design Work</h2><span class="cat-count">2 projects</span></header>
+      <div class="grid">
       <article class="card">
         <a class="link" href="#g-lazyriver" data-gallery="g-lazyriver" aria-haspopup="dialog">
           <h3>Lazy River Poster and Booklets</h3><span class="arrow">+</span>
-          <span class="tag">design · 2024 · paper, printed images</span>
+          <span class="tag">poster, booklets · 2024 · paper, printed images</span>
           <figure><img src="art/lazyriver/1.jpg" width="1800" height="1165" loading="lazy" alt="Lazy River Poster and Booklets"></figure>
         </a>
       </article>
       <article class="card">
         <a class="link" href="#g-nicecar" data-gallery="g-nicecar" aria-haspopup="dialog">
           <h3>“She Has a Nice Car!” Archive Poster</h3><span class="arrow">+</span>
-          <span class="tag">design · 2024 · paper, images</span>
+          <span class="tag">poster · 2024 · paper, images</span>
           <figure><img src="art/nicecar/1.jpg" width="1024" height="1280" loading="lazy" alt="“She Has a Nice Car!” Archive Poster"></figure>
         </a>
       </article>
