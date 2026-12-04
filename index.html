@@ -133,6 +133,7 @@ h1 { margin: 0; font: 400 clamp(54px, 6.4vw, 94px)/0.95 var(--serif); letter-spa
 .g-text:empty { display: none; }
 .g-text p { margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; max-width: 38em; }
 .g-text p + p { margin-top: 14px; }
+.g-text .g-meta { font: 400 13px/1.5 var(--mono); color: var(--muted); }
 .g-items { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 12px clamp(28px, 6vw, 112px) 80px; }
 .g-items img, .g-items video { display: block; width: 100%; max-width: 1200px; height: auto; max-height: 86svh; object-fit: contain; background: color-mix(in srgb, var(--rule) 50%, var(--paper)); }
 body.g-open { overflow: hidden; }
@@ -301,8 +302,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     -->
     <nav class="jump" aria-label="Project categories">
       <a href="#design">Product / Web Design <span>4</span></a>
-      <a href="#installations">Interactive Installations <span>4</span></a>
-      <a href="#art">Art Projects <span>6</span></a>
+      <a href="#installations">Interactive Installations <span>2</span></a>
+      <a href="#art">Art Projects <span>10</span></a>
     </nav>
 
     <section class="cat" id="design" aria-labelledby="design-h">
@@ -347,76 +348,100 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     </section>
 
     <section class="cat" id="installations" aria-labelledby="installations-h">
-      <header class="cat-head"><span class="cat-no">02</span><h2 id="installations-h">Interactive Installations</h2><span class="cat-count">4 projects</span></header>
+      <header class="cat-head"><span class="cat-no">02</span><h2 id="installations-h">Interactive Installations</h2><span class="cat-count">2 projects</span></header>
       <div class="grid grid--feature">
       <article class="card">
         <!-- Opens the matching <dialog id="g-satellite"> below. Cover = first photo. -->
         <a class="link" href="#g-satellite" data-gallery="g-satellite" aria-haspopup="dialog">
           <figure><img src="satellite/DSC_0260.jpg" width="2000" height="1333" loading="lazy" alt="Two steel-rod satellite dishes on a plinth in a dark gallery, a projected sea image on the wall behind them"></figure>
           <span class="tag">installation · steel, projection, sensors · 8 photos, 2 videos</span>
-          <h3>Echo</h3><span class="arrow">+</span>
+          <h3>There Is No Water Like That of Home</h3><span class="arrow">+</span>
           <p>two steel-rod dishes with a projector in each; walking past one sends the image across to the other</p>
         </a>
       </article>
       <article class="card">
-        <figure data-wash="pink lilac" data-ar="1.5"></figure>
-        <span class="tag">interactive object · plaster, silicone, LEDs</span>
-        <h3>Heartbeat Soft Screen</h3>
-        <p>hold a small plaster object and a silicone screen lights up, one spot at a time, with your pulse</p>
-      </article>
-      <article class="card">
-        <figure data-wash="yellow green" data-ar="1.5"></figure>
-        <span class="tag">instrumental sculpture · Arduino, servos</span>
-        <h3>Step Percussion</h3>
-        <p>four floor pads, each swinging a servo mallet into its own sound object when stepped on</p>
-      </article>
-      <article class="card">
-        <figure data-wash="green blue" data-ar="1.5"></figure>
-        <span class="tag">responsive sculpture · cold porcelain, ultrasonic sensing</span>
-        <h3>Mimosa</h3>
-        <p>a motor sculpture after the sensitive plant, reacting when people come close</p>
+        <a class="link" href="#g-heart" data-gallery="g-heart" aria-haspopup="dialog">
+          <figure><img src="art/heart/1.jpg" width="1279" height="1723" loading="lazy" alt="I &lt;3 My Computer"></figure>
+          <span class="tag">installation · Arduino, heartbeat sensor, wood, silicone, other electronics · 3 photos, 1 video</span>
+          <h3>I &lt;3 My Computer</h3><span class="arrow">+</span>
+          <p>This soft silicone screen asks for no typing or tapping, only your pulse. Put your finger on the sensor and each heartbeat lights one pixel, slowly drawing a heart within a heart.</p>
+        </a>
       </article>
       </div>
     </section>
 
     <section class="cat" id="art" aria-labelledby="art-h">
-      <header class="cat-head"><span class="cat-no">03</span><h2 id="art-h">Art Projects</h2><span class="cat-count">6 projects</span></header>
+      <header class="cat-head"><span class="cat-no">03</span><h2 id="art-h">Art Projects</h2><span class="cat-count">10 projects</span></header>
       <div class="grid">
       <article class="card">
-        <h3>Daily Light</h3>
-        <p>a painting series catching the passing light and small traces in places I see every day</p>
-        <span class="tag">painting series</span>
-        <figure data-wash="yellow pink" data-ar="0.78"></figure>
+        <a class="link" href="#g-streetrats" data-gallery="g-streetrats" aria-haspopup="dialog">
+          <h3>Street Rats Can Be Angels Too</h3><span class="arrow">+</span>
+          <span class="tag">installation · 2026 · wood, fabric, Arduino, servo motors</span>
+          <figure><img src="art/streetrats/1.jpg" width="861" height="1148" loading="lazy" alt="Street Rats Can Be Angels Too"></figure>
+        </a>
       </article>
       <article class="card">
-        <h3>A Room of Sheets</h3>
-        <p>my room at full size, framed in wood and walled in fabric screen-printed with objects and shadows</p>
-        <span class="tag">installation · in progress</span>
-        <figure data-wash="lilac pink" data-ar="1.25"></figure>
+        <a class="link" href="#g-remaining" data-gallery="g-remaining" aria-haspopup="dialog">
+          <h3>Her body was here before I found it</h3><span class="arrow">+</span>
+          <span class="tag">installation · 2026 · metal, plaster, spray foam, fabric, wire, silicone</span>
+          <figure><img src="art/remaining/1.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it"></figure>
+        </a>
       </article>
       <article class="card">
-        <h3>Angel Wings</h3>
-        <p>needle-felted wings flap on servos while felted rats slide through pipes below</p>
-        <span class="tag">kinetic sculpture · felt, servos</span>
-        <figure data-wash="pink yellow" data-ar="0.85"></figure>
+        <a class="link" href="#g-mom" data-gallery="g-mom" aria-haspopup="dialog">
+          <h3>Things That I Stole From Mom</h3><span class="arrow">+</span>
+          <span class="tag">installation · 2025 · wood, fabric, ink, paper</span>
+          <figure><img src="art/mom/1.jpg" width="1243" height="1800" loading="lazy" alt="Things That I Stole From Mom"></figure>
+        </a>
       </article>
       <article class="card">
-        <h3>Launcher / Blocker</h3>
-        <p>a launcher and a blocker on mismatched rhythms, almost meeting, about internet restriction</p>
-        <span class="tag">tabletop sculpture</span>
-        <figure data-wash="blue lilac" data-ar="1.4"></figure>
+        <a class="link" href="#g-sleeping2" data-gallery="g-sleeping2" aria-haspopup="dialog">
+          <h3>Sleeping Space #2</h3><span class="arrow">+</span>
+          <span class="tag">painting</span>
+          <figure><img src="art/sleeping2/1.jpg" width="1800" height="1361" loading="lazy" alt="Sleeping Space #2"></figure>
+        </a>
       </article>
       <article class="card">
-        <h3>Coil Spring Toys</h3>
-        <p>fabric-covered coil springs stretched and released by linear actuators</p>
-        <span class="tag">kinetic sculpture · fabric, actuators</span>
-        <figure data-wash="lilac blue" data-ar="1.2"></figure>
+        <a class="link" href="#g-refraction1" data-gallery="g-refraction1" aria-haspopup="dialog">
+          <h3>Refraction #1</h3><span class="arrow">+</span>
+          <span class="tag">painting · 2026 · oil on canvas</span>
+          <figure><img src="art/refraction1/1.jpg" width="1600" height="1279" loading="lazy" alt="Refraction #1"></figure>
+        </a>
       </article>
       <article class="card">
-        <h3>Bus Zine</h3>
-        <p>six spreads on buses as third places: the in-between ride, the window view, small encounters</p>
-        <span class="tag">zine</span>
-        <figure data-wash="green yellow" data-ar="0.75"></figure>
+        <a class="link" href="#g-refraction2" data-gallery="g-refraction2" aria-haspopup="dialog">
+          <h3>Refraction #2</h3><span class="arrow">+</span>
+          <span class="tag">painting · 2026 · oil on canvas</span>
+          <figure><img src="art/refraction2/1.jpg" width="1600" height="1280" loading="lazy" alt="Refraction #2"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-counter" data-gallery="g-counter" aria-haspopup="dialog">
+          <h3>Messy Counter</h3><span class="arrow">+</span>
+          <span class="tag">painting</span>
+          <figure><img src="art/counter/1.jpg" width="1440" height="1800" loading="lazy" alt="Messy Counter"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-forestpark" data-gallery="g-forestpark" aria-haspopup="dialog">
+          <h3>Trees at Forest Park</h3><span class="arrow">+</span>
+          <span class="tag">painting</span>
+          <figure><img src="art/forestpark/1.jpg" width="1800" height="1275" loading="lazy" alt="Trees at Forest Park"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-lazyriver" data-gallery="g-lazyriver" aria-haspopup="dialog">
+          <h3>Lazy River Poster and Booklets</h3><span class="arrow">+</span>
+          <span class="tag">design · 2024 · paper, printed images</span>
+          <figure><img src="art/lazyriver/1.jpg" width="1800" height="1165" loading="lazy" alt="Lazy River Poster and Booklets"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-nicecar" data-gallery="g-nicecar" aria-haspopup="dialog">
+          <h3>“She Has a Nice Car!” Archive Poster</h3><span class="arrow">+</span>
+          <span class="tag">design · 2024 · paper, images</span>
+          <figure><img src="art/nicecar/1.jpg" width="1024" height="1280" loading="lazy" alt="“She Has a Nice Car!” Archive Poster"></figure>
+        </a>
       </article>
       </div>
     </section>
@@ -667,23 +692,131 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
       </div>
     </article>
   </dialog>
+  <dialog class="gallery" id="g-heart" aria-label="I &lt;3 My Computer, all photos and video">
+    <div class="g-head wrap"><span>I &lt;3 My Computer</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Arduino, heartbeat sensor, wood, silicone, other electronics</p>
+      <p>My computer is my closest companion; it may know me better than anyone. It knows me by heart. This soft silicone screen asks for no typing or tapping, only your pulse. Put your finger on the sensor and each heartbeat lights one pixel, slowly drawing a heart within a heart. The piece makes visible the quiet trust we place in our devices: we hand them our softest, most involuntary selves, and they redisplay us, tenderly and in public.</p>
+    </div>
+    <div class="g-items">
+      <img src="art/heart/1.jpg" width="1279" height="1723" loading="lazy" alt="I &lt;3 My Computer, photo 1">
+      <video src="art/heart/video.mp4" controls muted loop playsinline preload="metadata" aria-label="I &lt;3 My Computer, video"></video>
+      <img src="art/heart/2.jpg" width="1279" height="1706" loading="lazy" alt="I &lt;3 My Computer, photo 2">
+      <img src="art/heart/3.jpg" width="960" height="1282" loading="lazy" alt="I &lt;3 My Computer, photo 3">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-streetrats" aria-label="Street Rats Can Be Angels Too, all photos and video">
+    <div class="g-head wrap"><span>Street Rats Can Be Angels Too</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Wood, fabric, Arduino, servo motors</p>
+    </div>
+    <div class="g-items">
+      <img src="art/streetrats/1.jpg" width="861" height="1148" loading="lazy" alt="Street Rats Can Be Angels Too, photo 1">
+      <video src="art/streetrats/video.mp4" controls muted loop playsinline preload="metadata" aria-label="Street Rats Can Be Angels Too, video"></video>
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-remaining" aria-label="Her body was here before I found it, all photos">
+    <div class="g-head wrap"><span>Her body was here before I found it</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Metal, plaster, spray foam, fabric, wire, silicone</p>
+    </div>
+    <div class="g-items">
+      <img src="art/remaining/1.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it, photo 1">
+      <img src="art/remaining/2.jpg" width="1800" height="1350" loading="lazy" alt="Her body was here before I found it, photo 2">
+      <img src="art/remaining/3.jpg" width="1800" height="1350" loading="lazy" alt="Her body was here before I found it, photo 3">
+      <img src="art/remaining/4.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 4">
+      <img src="art/remaining/5.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 5">
+      <img src="art/remaining/6.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it, photo 6">
+      <img src="art/remaining/7.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 7">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-mom" aria-label="Things That I Stole From Mom, all photos">
+    <div class="g-head wrap"><span>Things That I Stole From Mom</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2025 · Wood, fabric, ink, paper</p>
+    </div>
+    <div class="g-items">
+      <img src="art/mom/1.jpg" width="1243" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 1">
+      <img src="art/mom/2.jpg" width="1353" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 2">
+      <img src="art/mom/3.jpg" width="1333" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 3">
+      <img src="art/mom/4.jpg" width="1800" height="1350" loading="lazy" alt="Things That I Stole From Mom, photo 4">
+      <img src="art/mom/5.jpg" width="1136" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 5">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-sleeping2" aria-label="Sleeping Space #2, all photos">
+    <div class="g-head wrap"><span>Sleeping Space #2</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap"></div>
+    <div class="g-items">
+      <img src="art/sleeping2/1.jpg" width="1800" height="1361" loading="lazy" alt="Sleeping Space #2, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-refraction1" aria-label="Refraction #1, all photos">
+    <div class="g-head wrap"><span>Refraction #1</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Oil on canvas</p>
+    </div>
+    <div class="g-items">
+      <img src="art/refraction1/1.jpg" width="1600" height="1279" loading="lazy" alt="Refraction #1, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-refraction2" aria-label="Refraction #2, all photos">
+    <div class="g-head wrap"><span>Refraction #2</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Oil on canvas</p>
+    </div>
+    <div class="g-items">
+      <img src="art/refraction2/1.jpg" width="1600" height="1280" loading="lazy" alt="Refraction #2, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-counter" aria-label="Messy Counter, all photos">
+    <div class="g-head wrap"><span>Messy Counter</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap"></div>
+    <div class="g-items">
+      <img src="art/counter/1.jpg" width="1440" height="1800" loading="lazy" alt="Messy Counter, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-forestpark" aria-label="Trees at Forest Park, all photos">
+    <div class="g-head wrap"><span>Trees at Forest Park</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap"></div>
+    <div class="g-items">
+      <img src="art/forestpark/1.jpg" width="1800" height="1275" loading="lazy" alt="Trees at Forest Park, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-lazyriver" aria-label="Lazy River Poster and Booklets, all photos">
+    <div class="g-head wrap"><span>Lazy River Poster and Booklets</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2024 · Paper, printed images</p>
+    </div>
+    <div class="g-items">
+      <img src="art/lazyriver/1.jpg" width="1800" height="1165" loading="lazy" alt="Lazy River Poster and Booklets, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-nicecar" aria-label="“She Has a Nice Car!” Archive Poster, all photos">
+    <div class="g-head wrap"><span>“She Has a Nice Car!” Archive Poster</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2024 · Paper, images</p>
+    </div>
+    <div class="g-items">
+      <img src="art/nicecar/1.jpg" width="1024" height="1280" loading="lazy" alt="“She Has a Nice Car!” Archive Poster, photo 1">
+    </div>
+  </dialog>
 
   <!-- Project galleries: one <dialog> per project, opened from its card. Add or reorder <img>/<video> freely. -->
-  <dialog class="gallery" id="g-satellite" aria-label="Echo, all photos and videos">
-    <div class="g-head wrap"><span>Echo</span><button class="g-close" type="button">close ×</button></div>
+  <dialog class="gallery" id="g-satellite" aria-label="There Is No Water Like That of Home, all photos and videos">
+    <div class="g-head wrap"><span>There Is No Water Like That of Home</span><button class="g-close" type="button">close ×</button></div>
     <!-- Project text goes here (shown above the photos). Add <p>…</p> paragraphs; the block hides itself while empty. -->
     <div class="g-text wrap"></div>
     <div class="g-items">
-      <img src="satellite/DSC_0260.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 1">
-      <img src="satellite/DSC_0263.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 2">
-      <img src="satellite/DSC_0268.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 3">
-      <video src="satellite/DSC_0275.mp4" controls muted loop playsinline preload="metadata" aria-label="Echo, video 1"></video>
-      <video src="satellite/DSC_0277.mp4" controls muted loop playsinline preload="metadata" aria-label="Echo, video 2"></video>
-      <img src="satellite/DSC_0293.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 4">
-      <img src="satellite/DSC_0297.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 5">
-      <img src="satellite/DSC_0302.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 6">
-      <img src="satellite/DSC_0308.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 7">
-      <img src="satellite/DSC_0309.jpg" width="2000" height="1333" loading="lazy" alt="Echo, photo 8">
+      <img src="satellite/DSC_0260.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 1">
+      <img src="satellite/DSC_0263.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 2">
+      <img src="satellite/DSC_0268.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 3">
+      <video src="satellite/DSC_0275.mp4" controls muted loop playsinline preload="metadata" aria-label="There Is No Water Like That of Home, video 1"></video>
+      <video src="satellite/DSC_0277.mp4" controls muted loop playsinline preload="metadata" aria-label="There Is No Water Like That of Home, video 2"></video>
+      <img src="satellite/DSC_0293.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 4">
+      <img src="satellite/DSC_0297.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 5">
+      <img src="satellite/DSC_0302.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 6">
+      <img src="satellite/DSC_0308.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 7">
+      <img src="satellite/DSC_0309.jpg" width="2000" height="1333" loading="lazy" alt="There Is No Water Like That of Home, photo 8">
     </div>
   </dialog>
 </main>
