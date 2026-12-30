@@ -51,25 +51,42 @@ a { color: inherit; text-decoration: none; }
 .nav { display: flex; gap: 26px; font: 400 14px/1 var(--mono); }
 .nav a:hover, .links a:hover { color: var(--rose); }
 
-/* landing */
-.hero { min-height: min(calc(100svh - 80px), 820px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px 56px; align-items: center; padding-block: 24px 40px; }
-.intro { min-width: 0; }
-h1 { margin: 0; font: 400 clamp(54px, 6.4vw, 94px)/0.95 var(--serif); letter-spacing: -0.02em; }
-.disc { margin: 20px 0 0; font: 400 15px/1.5 var(--mono); }
-.disc span { color: var(--muted); padding-inline: .4em; }
-.lede { margin: 18px 0 0; max-width: 34ch; color: var(--soft); font-size: 18.5px; line-height: 1.45; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font: 400 15px/1 var(--mono); }
-.links a { color: var(--soft); border-bottom: 1px solid currentColor; padding-bottom: 3px; }
-.specimen { min-width: 0; }
-.stage {
-  position: relative; display: block; width: 100%; aspect-ratio: 1.26; max-height: 64svh; min-height: 260px;
-  padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.cap { display: flex; justify-content: center; gap: 10px; font: 400 13px/1.4 var(--mono); color: var(--muted); margin-top: 2px; }
-.cap i { font: italic 400 16px/1.2 var(--serif); color: var(--soft); }
+/* landing: the project globe fills the first screen; name and links sit bottom-left */
+.hero { position: relative; height: calc(100svh - 60px); min-height: 560px; max-height: 1100px; overflow: hidden; }
+.globe { position: absolute; inset: 0; z-index: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.globe.is-drag { cursor: grabbing; }
+.globe-dots { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.globe-nodes { position: absolute; inset: 0; }
+.gnode { position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; will-change: transform; transition: filter .25s ease; }
+.gnode img, .gnode video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; background: var(--rule); }
+.globe.is-hover .gnode:not(.rel) { filter: blur(5px); }
+.globe.is-drag .gnode { cursor: grabbing; }
+.globe-title { position: absolute; left: 0; top: 0; z-index: 1000; pointer-events: none; white-space: nowrap; font: 400 14px/1.2 var(--mono); color: var(--ink); background: color-mix(in srgb, var(--paper) 85%, transparent); padding: 3px 6px; border-radius: 3px; }
+.globe-title:empty { display: none; }
+.hero-in { position: relative; z-index: 1; height: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; padding-block: 0 48px; pointer-events: none; }
+.hero-in a { pointer-events: auto; }
+.intro { min-width: 0; max-width: 340px; }
+.hero-side { display: grid; justify-items: end; gap: 10px; text-align: right; font: 400 13px/1.4 var(--mono); color: var(--muted); }
+.hero-side p { margin: 0; }
+.globe-cat { color: var(--ink); font-size: 14px; }
+.hero-down { color: var(--soft); border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.hero-down:hover { color: var(--rose); }
 .h-tap { display: none; }
 @media (hover: none) { .h-tap { display: inline; } .h-click { display: none; } }
+@media (max-width: 900px) {
+  .hero { height: auto; min-height: 0; max-height: none; overflow: visible; }
+  .globe { position: relative; height: min(118vw, 74svh); }
+  .hero-in { height: auto; display: grid; justify-content: stretch; padding-block: 0 24px; margin-top: -12px; }
+  .hero-side { justify-items: start; text-align: left; }
+}
+
+h1 { margin: 0; font: 400 clamp(40px, 4vw, 58px)/0.95 var(--serif); letter-spacing: -0.02em; }
+.disc { display: grid; gap: 1px; margin: 16px 0 0; font: 400 13px/1.5 var(--mono); }
+.disc strong { font-weight: 400; }
+.disc span { display: none; }
+.lede { margin: 14px 0 0; max-width: 32ch; color: var(--soft); font-size: 16px; line-height: 1.45; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font: 400 13.5px/1 var(--mono); }
+.links a { color: var(--soft); border-bottom: 1px solid currentColor; padding-bottom: 3px; }
 
 /* works */
 .works { padding-block: 56px 40px; }
@@ -242,8 +259,6 @@ body.g-open { overflow: hidden; }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 24px 34px; font: 400 13px/1.4 var(--mono); color: var(--muted); }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 40px 24px; }
-  .stage { max-height: none; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .col { gap: 56px; }
   .cat { margin-top: 72px; }
@@ -268,24 +283,25 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
 </header>
 
 <main>
-  <section class="wrap hero" aria-label="Introduction">
-    <div class="intro">
+  <section class="hero" id="spatial" aria-label="Introduction">
+    <div class="globe" id="globe" data-cats="design graphic" aria-hidden="true">
+      <canvas class="globe-dots"></canvas>
+      <div class="globe-nodes"></div>
+      <span class="globe-title"></span>
+    </div>
+    <div class="wrap hero-in">
+      <div class="intro">
       <h1>Jana Yan</h1>
       <p class="disc"><strong>Creative Product Designer</strong><span>\</span><strong>Creative Technologist</strong><span>\</span><strong>Studio Artist</strong></p>
       <p class="lede">I design products and websites, and I build interactive installations that use sensors and motors to respond to the people around them. All of it grows out of a studio art practice in painting and sculpture.</p>
       <nav class="links" aria-label="Elsewhere">
         <a href="https://www.instagram.com/madebyjanayan/" target="_blank" rel="noopener">instagram</a><a href="mailto:yanjana002@gmail.com">email</a><a href="resume/Jana_Yan_Resume.pdf" target="_blank" rel="noopener">resume</a><a href="https://www.linkedin.com/in/jana-yan-67105928a/" target="_blank" rel="noopener">linkedin</a>
       </nav>
-    </div>
-    <div class="specimen">
-      <button class="stage" id="stage" type="button" aria-label="Watercolor insect. Click to switch insect.">
-        <canvas id="c" aria-hidden="true"></canvas>
-      </button>
-      <div class="cap" aria-live="polite">
-        <i id="specName">Papilio machaon</i>
-        <span>·</span>
-        <span><span class="h-click">click to switch</span><span class="h-tap">tap to switch</span></span>
-        <span id="specNo" hidden></span><span id="specMeta" hidden></span>
+      </div>
+      <div class="hero-side">
+        <p class="globe-cat" id="globeCat" hidden></p>
+        <p class="globe-hint"><span class="h-click">drag to rotate · hover a project</span><span class="h-tap">swipe to rotate · tap a project</span></p>
+        <a class="hero-down" href="#works">all projects <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -359,7 +375,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     <section class="cat" id="installations" aria-labelledby="installations-h">
       <header class="cat-head"><span class="cat-no">02</span><h2 id="installations-h">Interactive Installations</h2><span class="cat-count">2 projects</span></header>
       <div class="grid grid--feature">
-      <article class="card">
+      <article class="card" data-globe>
         <!-- Opens the matching <dialog id="g-satellite"> below. Cover = first photo. -->
         <a class="link" href="#g-satellite" data-gallery="g-satellite" aria-haspopup="dialog">
           <figure><img src="satellite/DSC_0260.jpg" width="2000" height="1333" loading="lazy" alt="Two steel-rod satellite dishes on a plinth in a dark gallery, a projected sea image on the wall behind them"></figure>
@@ -863,621 +879,223 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
 </footer>
 
 <script>
+/* Landing globe: every project card below becomes a thumbnail on a slowly turning sphere.
+   Drag (or swipe sideways) to rotate; hover a project to see its title and the rest of its category;
+   click opens it exactly like its card. Thumbnails live in thumbs/ (the card image path with / turned into -). */
 (() => {
-  const TAU = Math.PI * 2;
-  const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
-  const G = 0.024, SPEED = 0.5, T0 = 2.5, HOLD = 4.2, FADE = 1.4, BLOOM = 1.9;
+  const globe = document.getElementById("globe");
+  if (!globe) return;
+  const hero = globe.closest(".hero");
+  const canvas = globe.querySelector(".globe-dots"), ctx = canvas.getContext("2d");
+  const layer = globe.querySelector(".globe-nodes");
+  const label = globe.querySelector(".globe-title");
+  const catOut = document.getElementById("globeCat");
+  const introEl = hero.querySelector(".intro");
+  const sideEl = hero.querySelector(".hero-side");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const css = getComputedStyle(document.documentElement);
+  const INK = css.getPropertyValue("--ink").trim() || "#2B282E";
+  const ROSE = css.getPropertyValue("--rose").trim() || "#D97A9E";
 
-  // ---------- geometry helpers ----------
-  function bez(start, segs, n = 26) {
-    const p = [start]; let a = start;
-    for (const [c1, c2, e] of segs) {
-      for (let i = 1; i <= n; i++) {
-        const t = i / n, u = 1 - t;
-        p.push([
-          u*u*u*a[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*e[0],
-          u*u*u*a[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*e[1]
-        ]);
-      }
-      a = e;
-    }
-    return p;
-  }
-  function ell(cx, cy, rx, ry, n = 64) {
-    const p = [];
-    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i / n * TAU; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); }
-    return p;
-  }
-  const mir = pts => pts.map(([x, y]) => [-x, y]);
-  function cumLen(pts, closed) {
-    const c = [0]; let L = 0;
-    for (let i = 1; i < pts.length; i++) { L += Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); c.push(L); }
-    if (closed) { const a = pts[pts.length - 1], b = pts[0]; L += Math.hypot(a[0] - b[0], a[1] - b[1]); c.push(L); }
-    return c;
-  }
-  function pip(pts, x, y) {
-    let inside = false;
-    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-      const [xi, yi] = pts[i], [xj, yj] = pts[j];
-      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
-    }
-    return inside;
-  }
-  function edgeDist(pts, x, y) {
-    let m = Infinity;
-    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-      const [ax, ay] = pts[j], [bx, by] = pts[i];
-      const dx = bx - ax, dy = by - ay, l2 = dx*dx + dy*dy || 1e-9;
-      let t = ((x - ax) * dx + (y - ay) * dy) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t;
-      const d = Math.hypot(x - ax - dx * t, y - ay - dy * t); if (d < m) m = d;
-    }
-    return m;
-  }
-  function bbox(pts) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const [x, y] of pts) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
-    return { x0, y0, x1, y1 };
-  }
-  function rng(seed) {
-    return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  }
-  const line = (...pts) => pts;
-  function stubs(y0, y1, step, len, dy) { const out = []; for (let y = y0; y <= y1 + 1e-6; y += step) out.push([[0, y], [len, y + dy]]); return out; }
-
-  // ---------- specimens (right half described; mirror:true copies to the left) ----------
-  const SPECIMENS = [
-    {
-      key: "Butterfly", order: "Lepidoptera", latin: "Papilio machaon", common: "Swallowtail", swatch: "pink",
-      parts: [
-        { z: 0, color: "lilac", color2: "blue", closed: false, mirror: true, knob: true,
-          pts: bez([0.02, -0.31], [[[0.06, -0.5], [0.14, -0.66], [0.24, -0.78]]]) },
-        { z: 1, color: "blue", color2: "lilac", mirror: true,
-          pts: bez([0.06, 0.02], [[[0.4, 0.0], [0.82, 0.12], [0.8, 0.42]], [[0.78, 0.72], [0.42, 0.86], [0.26, 0.72]], [[0.14, 0.58], [0.07, 0.32], [0.05, 0.14]]]),
-          fans: [{ a: [0.14, 0.08], b: [0.12, 0.26], dirs: [0, 1, 1, 2], steps: 46 }] },
-        { z: 2, color: "pink", color2: "yellow", mirror: true,
-          pts: bez([0.05, -0.16], [[[0.25, -0.7], [0.75, -0.88], [0.96, -0.66]], [[1.04, -0.45], [0.88, -0.08], [0.7, 0.0]], [[0.45, 0.06], [0.2, 0.03], [0.06, -0.02]]]),
-          fans: [{ a: [0.14, -0.2], b: [0.15, -0.06], dirs: [7, 7, 0, 0, 1], steps: 50 }] },
-        { z: 3, color: "lilac", color2: "pink", pts: ell(0, 0.3, 0.048, 0.3),
-          lines: { center: [line([0, -0.02], [0, 0.56])], mirror: stubs(0.06, 0.5, 0.064, 0.016, 0.014) } },
-        { z: 3, color: "lilac", color2: "blue", pts: ell(0, -0.09, 0.066, 0.14), chip: { cx: 0, cy: -0.09, w: 0.05, h: 0.13, dirs: [] } },
-        { z: 4, color: "lilac", color2: "pink", pts: ell(0, -0.27, 0.055, 0.05) }
-      ]
-    },
-    {
-      key: "Bee", order: "Hymenoptera", latin: "Apis mellifera", common: "Honey bee", swatch: "yellow",
-      parts: [
-        { z: 0, color: "blue", color2: "lilac", closed: false, mirror: true, pts: line([0.12, -0.24], [0.3, -0.33], [0.43, -0.22], [0.47, -0.24]) },
-        { z: 0, color: "blue", color2: "lilac", closed: false, mirror: true, pts: line([0.16, -0.12], [0.38, -0.04], [0.46, 0.14], [0.52, 0.16]) },
-        { z: 0, color: "blue", color2: "lilac", closed: false, mirror: true, pts: line([0.15, -0.06], [0.33, 0.16], [0.37, 0.4], [0.44, 0.45]) },
-        { z: 0, color: "green", color2: "yellow", closed: false, mirror: true, knob: true, pts: line([0.04, -0.52], [0.07, -0.66], [0.2, -0.76], [0.26, -0.72]) },
-        { z: 1, color: "blue", color2: "green", mirror: true, margin: 0.03,
-          pts: bez([0.12, -0.1], [[[0.38, -0.1], [0.72, -0.04], [0.74, 0.07]], [[0.75, 0.19], [0.4, 0.14], [0.12, 0.0]]]),
-          fans: [{ a: [0.22, -0.06], b: [0.22, -0.02], dirs: [0, 1], steps: 34 }] },
-        { z: 2, color: "blue", color2: "green", mirror: true,
-          pts: bez([0.1, -0.24], [[[0.32, -0.5], [0.82, -0.56], [0.97, -0.42]], [[1.08, -0.28], [0.66, -0.12], [0.12, -0.14]]]),
-          fans: [{ a: [0.22, -0.28], b: [0.22, -0.19], dirs: [7, 0], steps: 46 }] },
-        { z: 3, color: "pink", color2: "yellow", half: true, pts: ell(0, 0.28, 0.21, 0.32),
-          fans: [{ a: [0.024, -0.01], b: [0.024, 0.54], dirs: [0], steps: 14, every: 2 }] },
-        { z: 3, color: "pink", color2: "lilac", closed: false, pts: line([-0.035, 0.59], [0, 0.69], [0.035, 0.59]) },
-        { z: 3, color: "yellow", color2: "pink", half: true, pts: ell(0, -0.18, 0.17, 0.15),
-          chip: { cx: 0, cy: -0.18, w: 0.12, h: 0.12, dirs: [7, 0, 0, 1], steps: 10 } },
-        { z: 4, color: "yellow", color2: "green", pts: ell(0, -0.44, 0.13, 0.1) },
-        { z: 4, color: "green", color2: "blue", mirror: true, pts: ell(0.075, -0.45, 0.045, 0.062) }
-      ]
-    },
-    {
-      key: "Dragonfly", order: "Odonata", latin: "Anax junius", common: "Green darner", swatch: "green",
-      parts: [
-        { z: 1, color: "blue", color2: "lilac", mirror: true, margin: 0.028,
-          pts: bez([0.05, -0.21], [[[0.3, -0.22], [0.78, -0.22], [0.98, -0.12]], [[1.05, -0.06], [0.9, 0.04], [0.66, 0.02]], [[0.4, 0.0], [0.18, -0.08], [0.05, -0.15]]]),
-          fans: [{ a: [0.16, -0.18], b: [0.16, -0.13], dirs: [0, 0], steps: 60 }] },
-        { z: 2, color: "green", color2: "blue", mirror: true, margin: 0.028,
-          pts: bez([0.05, -0.31], [[[0.3, -0.46], [0.8, -0.54], [1.0, -0.46]], [[1.08, -0.4], [0.98, -0.3], [0.78, -0.28]], [[0.5, -0.26], [0.2, -0.22], [0.05, -0.25]]]),
-          fans: [{ a: [0.16, -0.34], b: [0.16, -0.29], dirs: [7, 0], steps: 60 }] },
-        { z: 3, color: "pink", color2: "lilac", pts: ell(0, 0.33, 0.032, 0.5),
-          lines: { center: [line([0, -0.14], [0, 0.8])], mirror: stubs(-0.06, 0.74, 0.08, 0.012, 0.016) } },
-        { z: 3, color: "pink", color2: "yellow", half: true, margin: 0.012, pts: ell(0, -0.27, 0.075, 0.12),
-          chip: { cx: 0, cy: -0.27, w: 0.06, h: 0.12, dirs: [0], steps: 3 } },
-        { z: 4, color: "yellow", color2: "pink", pts: ell(0, -0.46, 0.1, 0.07) },
-        { z: 4, color: "green", color2: "yellow", mirror: true, pts: ell(0.06, -0.48, 0.05, 0.056) }
-      ]
-    },
-    {
-      key: "Beetle", order: "Coleoptera", latin: "Chrysina gloriosa", common: "Jewel scarab", swatch: "blue",
-      parts: [
-        { z: 0, color: "blue", color2: "lilac", closed: false, mirror: true, pts: line([0.2, -0.24], [0.42, -0.36], [0.56, -0.3], [0.66, -0.42]) },
-        { z: 0, color: "blue", color2: "lilac", closed: false, mirror: true, pts: line([0.32, 0.0], [0.56, 0.04], [0.66, 0.2], [0.76, 0.22]) },
-        { z: 0, color: "blue", color2: "lilac", closed: false, mirror: true, pts: line([0.3, 0.3], [0.52, 0.48], [0.56, 0.68], [0.64, 0.74]) },
-        { z: 0, color: "blue", color2: "green", closed: false, mirror: true, knob: true, pts: line([0.09, -0.5], [0.22, -0.62], [0.27, -0.8]) },
-        { z: 2, color: "green", color2: "blue", mirror: true,
-          pts: bez([0.012, -0.12], [[[0.3, -0.16], [0.48, 0.12], [0.44, 0.42]], [[0.4, 0.72], [0.18, 0.86], [0.012, 0.84]]]),
-          fans: [{ a: [0.06, -0.04], b: [0.06, 0.72], dirs: [7, 0, 0, 1, 1, 1, 1, 2], steps: 28, every: 2 }] },
-        { z: 3, color: "yellow", color2: "green", half: true, pts: ell(0, -0.26, 0.28, 0.14),
-          chip: { cx: 0, cy: -0.26, w: 0.14, h: 0.1, dirs: [7, 0, 1], steps: 12 } },
-        { z: 4, color: "pink", color2: "lilac", closed: false, mirror: true, pts: line([0.05, -0.52], [0.1, -0.6], [0.06, -0.66]) },
-        { z: 4, color: "pink", color2: "yellow", pts: ell(0, -0.45, 0.13, 0.085) }
-      ]
-    },
-    {
-      key: "Moth", order: "Lepidoptera", latin: "Actias luna", common: "Luna moth", swatch: "lilac",
-      parts: [
-        { z: 0, color: "yellow", color2: "green", closed: false, mirror: true, pts: line([0.03, -0.3], [0.1, -0.48], [0.22, -0.66]) },
-        { z: 1, color: "yellow", color2: "pink", mirror: true,
-          pts: bez([0.06, 0.03], [[[0.32, 0.06], [0.6, 0.22], [0.54, 0.42]], [[0.46, 0.6], [0.18, 0.5], [0.05, 0.22]]]),
-          fans: [{ a: [0.14, 0.1], b: [0.13, 0.24], dirs: [1, 1, 2], steps: 30 }] },
-        { z: 2, color: "green", color2: "yellow", mirror: true,
-          pts: bez([0.06, -0.14], [[[0.36, -0.48], [0.86, -0.56], [1.0, -0.42]], [[0.98, -0.12], [0.72, 0.14], [0.46, 0.16]], [[0.3, 0.16], [0.15, 0.06], [0.06, 0.0]]]),
-          fans: [{ a: [0.14, -0.17], b: [0.15, -0.04], dirs: [7, 7, 0, 0, 1], steps: 48 },
-                 { a: [0.36, -0.36], b: [0.4, 0.08], dirs: [7, 0, 0, 1], steps: 30, every: 2 }] },
-        { z: 2.5, color: "pink", color2: "lilac", mirror: true, pts: ell(0.6, -0.2, 0.075, 0.075, 48) },
-        { z: 3, color: "lilac", color2: "pink", half: true, margin: 0.024, pts: ell(0, 0.24, 0.07, 0.24),
-          fans: [{ a: [0.024, 0.06], b: [0.024, 0.42], dirs: [1], steps: 5, every: 2 }] },
-        { z: 3, color: "lilac", color2: "blue", half: true, margin: 0.012, pts: ell(0, -0.08, 0.09, 0.13),
-          chip: { cx: 0, cy: -0.08, w: 0.08, h: 0.12, dirs: [0, 1], steps: 4 } },
-        { z: 4, color: "lilac", color2: "pink", pts: ell(0, -0.25, 0.06, 0.055) }
-      ]
-    }
-  ];
-  // feathery antennae for the moth, as small brush flicks
-  (() => {
-    const m = SPECIMENS[4], base = [[0.03, -0.3], [0.1, -0.48], [0.22, -0.66]];
-    for (let k = 1; k <= 7; k++) {
-      const t = k / 8, seg = t < 0.5 ? 0 : 1, lt = t < 0.5 ? t * 2 : (t - 0.5) * 2;
-      const a = base[seg], b = base[seg + 1];
-      const x = a[0] + (b[0] - a[0]) * lt, y = a[1] + (b[1] - a[1]) * lt;
-      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l, len = 0.045 * (1 - t * 0.5);
-      m.parts.unshift({ z: 0, color: "yellow", color2: "green", closed: false, mirror: true, pts: line([x - nx * len, y - ny * len], [x, y], [x + nx * len, y + ny * len]) });
-    }
-  })();
-
-  // ---------- circuit generation (grid walk, 45 degree turns, branches) ----------
-  function generate(p, R, traces, chips) {
-    const occ = new Set(), mid = new Set();
-    const margin = p.margin ?? 0.042;
-    const key = (i, j) => i + "," + j;
-    const inside = (i, j) => {
-      if (p.half && i < 1) return false;
-      const x = i * G, y = j * G;
-      return pip(p.pts, x, y) && edgeDist(p.pts, x, y) >= margin;
-    };
-    const free = (i, j, ni, nj, d) => {
-      if (occ.has(key(ni, nj)) || !inside(ni, nj)) return false;
-      if (d % 2 === 1 && mid.has((i + ni) + ":" + (j + nj))) return false;
-      return true;
-    };
-    const take = (i, j, ni, nj) => { occ.add(key(ni, nj)); if (ni !== i && nj !== j) mid.add((i + ni) + ":" + (j + nj)); };
-
-    function walk(i, j, pref, maxSteps) {
-      const pts = [[i, j]], dirs = [];
-      let d = pref, run = 0;
-      const diff = x => ((x - pref + 12) % 8) - 4;
-      for (let s = 0; s < maxSteps; s++) {
-        const opts = [];
-        if (d !== pref && run >= 2 && R() < 0.55) opts.push((d + (diff(d) > 0 ? 7 : 1)) % 8);
-        if (run >= 3 && R() < 0.13) opts.push((d + (R() < 0.5 ? 1 : 7)) % 8);
-        opts.push(d, (d + 1) % 8, (d + 7) % 8);
-        let moved = false;
-        for (const nd of opts) {
-          if (Math.abs(diff(nd)) > 2) continue;
-          const ni = i + DX[nd], nj = j + DY[nd];
-          if (free(i, j, ni, nj, nd)) {
-            take(i, j, ni, nj);
-            run = nd === d ? run + 1 : 0; d = nd; i = ni; j = nj;
-            pts.push([i, j]); dirs.push(nd); moved = true; break;
-          }
-        }
-        if (!moved) break;
-      }
-      return { pts, dirs };
-    }
-
-    const raw = [];
-    const baseDelay = T0 + p.z * 0.38;
-
-    if (p.chip) {
-      const c = p.chip;
-      for (let i = Math.floor((c.cx - c.w / 2) / G); i <= Math.ceil((c.cx + c.w / 2) / G); i++)
-        for (let j = Math.floor((c.cy - c.h / 2) / G); j <= Math.ceil((c.cy + c.h / 2) / G); j++) occ.add(key(i, j));
-      const i0 = Math.ceil((c.w / 2) / G + 0.01);
-      const j0 = Math.ceil((c.cy - c.h / 2) / G + 0.2), j1 = Math.floor((c.cy + c.h / 2) / G - 0.2);
-      const pins = [];
-      for (let j = j0; j <= j1; j++) pins.push(j * G);
-      chips.push({ ...c, z: p.z, pins, pinX: i0 * G, t0: baseDelay - 0.4, seed: R() });
-      const n = j1 - j0 + 1;
-      if (c.dirs.length) for (let k = 0; k < n; k++) {
-        const j = j0 + k; occ.delete(key(i0, j));
-        if (!inside(i0, j)) continue;
-        occ.add(key(i0, j));
-        const dir = c.dirs[Math.min(c.dirs.length - 1, Math.floor(k / n * c.dirs.length))];
-        const w = walk(i0, j, dir, c.steps ?? 10);
-        if (w.pts.length >= 2) raw.push({ ...w, delay: baseDelay + k * 0.07 + R() * 0.2, pin: true });
-      }
-    }
-
-    (p.fans || []).forEach((f, fi) => {
-      const len = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]);
-      const n = Math.max(1, Math.round(len / G) + 1), every = f.every || 1;
-      const seen = new Set();
-      for (let k = 0; k < n; k += every) {
-        const t = n === 1 ? 0.5 : k / (n - 1);
-        const i = Math.round((f.a[0] + (f.b[0] - f.a[0]) * t) / G), j = Math.round((f.a[1] + (f.b[1] - f.a[1]) * t) / G);
-        if (seen.has(key(i, j)) || occ.has(key(i, j)) || !inside(i, j)) continue;
-        seen.add(key(i, j)); occ.add(key(i, j));
-        const dir = f.dirs[Math.min(f.dirs.length - 1, Math.floor(k / n * f.dirs.length))];
-        const w = walk(i, j, dir, f.steps);
-        if (w.pts.length >= 3) raw.push({ ...w, delay: baseDelay + fi * 0.3 + k * 0.05 + R() * 0.3 });
-      }
+  // ---- read the projects from the cards ----
+  // Which cards show up: every card in the sections named in data-cats on #globe,
+  // plus any single card marked <article class="card" data-globe>.
+  // Cards with a demo video play a small copy of it (thumbs/<video path>.mp4) instead of a still.
+  const byCat = new Map(), wanted = (globe.dataset.cats || "").split(/\s+/).filter(Boolean);
+  document.querySelectorAll(".works .cat").forEach(sec => {
+    const name = sec.querySelector("h2").textContent.trim(), cards = sec.querySelectorAll("article.card");
+    const list = [];
+    cards.forEach(card => {
+      if (!wanted.includes(sec.id) && !card.hasAttribute("data-globe")) return;
+      const link = card.querySelector("a.link"), media = card.querySelector("figure img, figure video");
+      if (!link || !media) return;
+      const still = media.getAttribute("poster") || media.getAttribute("src");
+      const w = +media.getAttribute("width") || 3, h = +media.getAttribute("height") || 2;
+      const thumb = p => "thumbs/" + p.replace(/\//g, "-");
+      list.push({ link, cat: sec.id, catName: name, title: card.querySelector("h3").textContent.trim(),
+        thumb: thumb(still), video: media.tagName === "VIDEO" ? thumb(media.getAttribute("src")) : null, ar: w / h });
     });
-
-    const parents = raw.slice();
-    for (const tr of parents) {
-      if (tr.pin) continue;
-      for (let k = 3; k < tr.pts.length - 3; k++) {
-        if (R() > 0.2) continue;
-        const d0 = tr.dirs[k - 1], nd = (d0 + (R() < 0.5 ? 1 : 7)) % 8;
-        const [i, j] = tr.pts[k], ni = i + DX[nd], nj = j + DY[nd];
-        if (!free(i, j, ni, nj, nd)) continue;
-        take(i, j, ni, nj);
-        const w = walk(ni, nj, nd, 8 + Math.floor(R() * 16));
-        w.pts.unshift([i, j]); w.dirs.unshift(nd);
-        if (w.pts.length >= 4) raw.push({ ...w, delay: tr.delay + k * G / SPEED, branch: true });
-        k += 4;
-      }
-    }
-
-    const mirrorIt = p.mirror || p.half;
-    const push = (P, extra) => traces.push(makeTrace(P, { z: p.z, vias: [], comps: [], pad: "round", startVia: false, ...extra }, R));
-    for (const r of raw) {
-      const pts = r.pts.map(([i, j]) => [i * G, j * G]);
-      if (r.pin) pts.unshift([p.chip.w / 2, r.pts[0][1] * G]);
-      const off = r.pin ? 1 : 0;
-      const vias = [], comps = [];
-      for (let k = 1; k < r.dirs.length; k++) if (r.dirs[k] !== r.dirs[k - 1] && R() < 0.22) vias.push(k + off);
-      if (r.pts.length > 12 && R() < 0.55) {
-        for (let k = 3; k < r.dirs.length - 3; k++) {
-          if (r.dirs[k] === r.dirs[k + 1] && r.dirs[k + 1] === r.dirs[k + 2]) {
-            const a = pts[k + 1 + off], b = pts[k + 2 + off];
-            comps.push({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, ang: Math.atan2(DY[r.dirs[k]], DX[r.dirs[k]]), at: k + 1 + off });
-            break;
-          }
-        }
-      }
-      const extra = { delay: r.delay, vias, pad: R() < 0.72 ? "round" : "square", startVia: !r.pin && !r.branch };
-      push(pts, { ...extra, comps });
-      if (mirrorIt) push(mir(pts), { ...extra, comps: comps.map(c => ({ ...c, x: -c.x, ang: Math.PI - c.ang })) });
-    }
-
-    if (p.lines) {
-      let idx = 0;
-      for (const ln of p.lines.center || []) push(ln, { delay: baseDelay + idx++ * 0.1, startVia: true });
-      for (const ln of p.lines.mirror || []) {
-        push(ln, { delay: baseDelay + 0.4 + idx * 0.09 });
-        push(mir(ln), { delay: baseDelay + 0.4 + idx * 0.09 });
-        idx++;
-      }
-    }
-  }
-
-  // a pencil line never sits perfectly on the ruler: densify and add a slow wobble
-  function wobbleLine(pts, R, amp, offset) {
-    const out = [];
-    const p1 = R() * TAU, p2 = R() * TAU, f1 = 70 + R() * 40, f2 = 190 + R() * 80;
-    let s = 0;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
-      const L = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / (L || 1), ny = (bx - ax) / (L || 1);
-      const steps = Math.max(1, Math.ceil(L / 0.007));
-      for (let k = 0; k < steps; k++) {
-        const t = k / steps, ss = s + L * t;
-        const w = (Math.sin(ss * f1 + p1) * 0.65 + Math.sin(ss * f2 + p2) * 0.35) * amp + offset;
-        out.push([ax + (bx - ax) * t + nx * w, ay + (by - ay) * t + ny * w]);
-      }
-      s += L;
-    }
-    out.push(pts[pts.length - 1]);
-    return out;
-  }
-  function makeTrace(pts, o, R) {
-    const cum = cumLen(pts, false), total = cum[cum.length - 1];
-    const passes = [wobbleLine(pts, R, 0.0016, 0), wobbleLine(pts, R, 0.0022, (R() - 0.5) * 0.0026)].map(w => ({ pts: w, cum: cumLen(w, false) }));
-    return { ...o, pts, cum, total, passes, padSeed: R() * 10, viaSeeds: o.vias.map(() => R() * 10) };
-  }
-
-  // ---------- textures ----------
-  function noiseCanvas(size, fn) {
-    const c = document.createElement("canvas"); c.width = c.height = size;
-    const x = c.getContext("2d"), img = x.createImageData(size, size), d = img.data;
-    for (let i = 0; i < size * size; i++) { const [r, g, b, a] = fn(i % size, (i / size) | 0); d[i*4] = r; d[i*4+1] = g; d[i*4+2] = b; d[i*4+3] = a; }
-    x.putImageData(img, 0, 0); return c;
-  }
-  // graphite: dark grey with grainy gaps
-  const graphiteTex = noiseCanvas(64, () => {
-    const r = Math.random(); const a = r < 0.15 ? 60 : 140 + Math.random() * 90;
-    return [255, 255, 255, a];
+    if (list.length) byCat.set(sec.id, { name, list, total: cards.length });
   });
-  // pigment granulation: removes specks of paint so the paper shows through
-  const grainTex = noiseCanvas(128, () => [0, 0, 0, Math.random() < 0.5 ? Math.random() * 70 : Math.random() * 18]);
-  // ---------- watercolor painting ----------
-  function smoothNoise(R) {
-    const comps = [1, 2, 3, 5, 8].map((f, i) => ({ f, a: (R() * 0.7 + 0.3) / (1 + i * 0.5), p: R() * TAU }));
-    const sum = comps.reduce((s, c) => s + c.a, 0);
-    return u => comps.reduce((s, c) => s + c.a * Math.sin(c.f * TAU * u + c.p), 0) / sum;
-  }
-  function wobbleShape(pts, closed, amp, R) {
-    const n = pts.length, N = smoothNoise(R), out = [];
-    for (let i = 0; i < n; i++) {
-      const a = pts[closed ? (i - 1 + n) % n : Math.max(0, i - 1)], b = pts[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
-      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
-      const d = N(i / n) * amp + (R() - 0.5) * amp * 0.3;
-      out.push([pts[i][0] - dy / l * d, pts[i][1] + dx / l * d]);
-    }
-    return out;
-  }
-  function polyPath(c, pts) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (const q of pts) c.lineTo(q[0], q[1]); c.closePath(); }
-  function linePath(c, pts) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (const q of pts) c.lineTo(q[0], q[1]); }
-  function hexA(hex, a) {
-    const n = parseInt(hex.replace("#", ""), 16);
-    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
-  }
-
-  function paintPart(part, R) {
-    const b = bbox(part.pts), size = Math.hypot(b.x1 - b.x0, b.y1 - b.y0);
-    const amp = Math.min(0.022, Math.max(0.005, size * 0.035));
-    const pad = part.closed ? amp * 2.5 + 0.02 : 0.05;
-    const x0 = b.x0 - pad, y0 = b.y0 - pad, wU = b.x1 - b.x0 + pad * 2, hU = b.y1 - b.y0 + pad * 2;
-    const k = S * dpr;
-    const cv = document.createElement("canvas");
-    cv.width = Math.max(2, Math.ceil(wU * k)); cv.height = Math.max(2, Math.ceil(hU * k));
-    const c = cv.getContext("2d");
-    c.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
-    c.lineCap = "round"; c.lineJoin = "round";
-    const c1 = theme[part.color], c2 = theme[part.color2 || part.color];
-
-    if (part.closed) {
-      const base = wobbleShape(part.pts, true, amp, R);
-      // transparent glazes, each slightly different at the edge
-      for (let i = 0; i < 26; i++) {
-        polyPath(c, wobbleShape(base, true, amp * 0.8, R));
-        c.fillStyle = hexA(R() < 0.8 ? c1 : c2, 0.05 + R() * 0.03); c.fill();
-      }
-      // wet-in-wet blooms of the second pigment, kept inside the shape
-      c.save(); polyPath(c, base); c.clip();
-      for (let bI = 0; bI < 3; bI++) {
-        let px, py, tries = 0;
-        do { px = b.x0 + R() * (b.x1 - b.x0); py = b.y0 + R() * (b.y1 - b.y0); } while (!pip(part.pts, px, py) && ++tries < 40);
-        const r = size * (0.12 + R() * 0.2), blob = ell(px, py, r, r * (0.7 + R() * 0.5), 40);
-        for (let i = 0; i < 9; i++) { polyPath(c, wobbleShape(blob, true, r * 0.35, R)); c.fillStyle = hexA(c2, 0.06); c.fill(); }
-      }
-      c.restore();
-      // pigment pooling at the drying edge
-      for (let i = 0; i < 3; i++) {
-        polyPath(c, wobbleShape(base, true, amp * 0.35, R));
-        c.strokeStyle = hexA(c1, 0.16); c.lineWidth = (1.6 + R() * 1.6) / S; c.stroke();
-      }
+  // interleave categories so each one is spread around the sphere
+  const nodes = [], lists = [...byCat.values()].map(c => c.list.slice());
+  while (lists.some(l => l.length)) for (const l of lists) if (l.length) nodes.push(l.shift());
+  const N = nodes.length, GOLD = Math.PI * (3 - Math.sqrt(5));
+  nodes.forEach((n, i) => {
+    const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * GOLD;
+    n.p = [Math.cos(a) * r, y * 0.92, Math.sin(a) * r];
+    n.el = document.createElement("div");
+    n.el.className = "gnode";
+    let media;
+    if (n.video && !reduced) {
+      media = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto", poster: n.thumb, src: n.video });
+      media.setAttribute("muted", ""); media.setAttribute("playsinline", "");
+      media.addEventListener("loadedmetadata", () => {          // a cropped clip may have its own shape
+        if (media.videoWidth) { n.ar = media.videoWidth / media.videoHeight; sizeNode(n); }
+      });
     } else {
-      for (let i = 0; i < 12; i++) {
-        linePath(c, wobbleShape(part.pts, false, 0.008, R));
-        c.strokeStyle = hexA(R() < 0.8 ? c1 : c2, 0.12); c.lineWidth = (3 + R() * 5) / S; c.stroke();
-      }
-      if (part.knob) {
-        const e = part.pts[part.pts.length - 1], blob = ell(e[0], e[1], 0.022, 0.022, 32);
-        for (let i = 0; i < 10; i++) { polyPath(c, wobbleShape(blob, true, 0.008, R)); c.fillStyle = hexA(c1, 0.12); c.fill(); }
-      }
+      media = new Image(); media.src = n.thumb; media.alt = ""; media.decoding = "async";
     }
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.globalCompositeOperation = "destination-out";
-    c.fillStyle = c.createPattern(grainTex, "repeat"); c.fillRect(0, 0, cv.width, cv.height);
+    media.draggable = false;
+    n.el.append(media); n.media = media;
+    layer.append(n.el);
+  });
 
-    // bloom origin: the wing root for side parts, the centre for body parts
-    let origin;
-    if (!part.closed) origin = part.pts[0];
-    else if (b.x0 < -0.005 && b.x1 > 0.005) origin = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
-    else origin = part.pts.reduce((m, q) => Math.abs(q[0]) < Math.abs(m[0]) ? q : m, part.pts[0]);
-    const reach = Math.max(...[[x0, y0], [x0 + wU, y0], [x0, y0 + hU], [x0 + wU, y0 + hU]].map(([x, y]) => Math.hypot(x - origin[0], y - origin[1])));
-    part.paint = { cv, x0, y0, wU, hU, origin, reach, mask: null };
-  }
-
-  function build(index, seed) {
-    const spec = SPECIMENS[index], R = rng(seed);
-    const parts = [], traces = [], chips = [];
-    for (const p of spec.parts) {
-      const closed = p.closed !== false;
-      for (const v of p.mirror ? [p.pts, mir(p.pts)] : [p.pts])
-        parts.push({ pts: v, closed, color: p.color, color2: p.color2, z: p.z, knob: p.knob });
-      if (p.fans || p.chip || p.lines) generate(p, R, traces, chips);
+  // dotted orbit rings: great circles at a few tilts
+  const rings = [[0, 0], [1.05, 0.3], [-0.95, 1.2], [0.4, 2.2]].map(([tilt, spin]) => {
+    const pts = [];
+    for (let i = 0; i < 120; i++) {
+      const a = i / 120 * Math.PI * 2;
+      let x = Math.cos(a), y = 0, z = Math.sin(a);
+      [y, z] = [y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt)];
+      [x, z] = [x * Math.cos(spin) + z * Math.sin(spin), -x * Math.sin(spin) + z * Math.cos(spin)];
+      pts.push([x, y, z]);
     }
-    let end = 0;
-    for (const tr of traces) end = Math.max(end, tr.delay + tr.total / SPEED);
-    const layers = [...new Set(parts.map(p => p.z))].sort((a, b) => a - b);
-    const sc = { spec, parts, traces, chips, layers, seed, traceEnd: end + 0.4, duration: end + 0.4 + HOLD + FADE };
-    paintScene(sc);
-    return sc;
-  }
-  function paintScene(sc) {
-    const R = rng(sc.seed ^ 0x5f3759df);
-    for (const p of sc.parts) paintPart(p, R);
-    sc.paintedAt = S * dpr;
-  }
+    return pts;
+  });
 
-  // ---------- rendering ----------
-  const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
-    let W = 0, H = 0, dpr = 1, S = 300, CX = 0, CY = 0, theme = {}, graphite = null;
+  // ---- state ----
+  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, base = 0;
+  let yaw = 0.6, pitch = -0.18, vy = 0, vp = 0, intro = reduced ? 1 : 0, ie = intro;   // ie = eased intro
+  let hover = null, drag = null, running = true, last = performance.now(), t0 = null;
+  const D = 3.4, SPIN = reduced ? 0 : 0.07;   // camera distance (in radii), auto-spin rad/s
 
-  function readTheme() {
-    const cs = getComputedStyle(document.documentElement);
-    for (const c of ["pink", "green", "yellow", "blue", "lilac"]) theme[c] = cs.getPropertyValue("--" + c).trim() || "#999999";
-  }
-  let repaintTimer = 0;
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = canvas.getBoundingClientRect(); W = r.width; H = r.height;
-    if (!W || !H) return;
+    const r = globe.getBoundingClientRect();
+    W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    S = Math.max(60, Math.min((W - 8) / 2.2, (H - 8) / 1.72));
-    CX = W / 2; CY = H / 2;
-    graphite = ctx.createPattern(graphiteTex, "repeat");
-    if (graphite && graphite.setTransform) graphite.setTransform(new DOMMatrix().scale(1 / (S * dpr)));
-    clearTimeout(repaintTimer);
-    repaintTimer = setTimeout(() => { if (scene && Math.abs(scene.paintedAt - S * dpr) > 1) { paintScene(scene); dirty = true; } }, 160);
-    dirty = true;
+    const narrow = W < 900;
+    if (narrow) { cx = W / 2; cy = H * 0.5; R = Math.min(W, H) * 0.34; }
+    else {                                       // fit in the space to the right of the intro text
+      const left = introEl.getBoundingClientRect().right - r.left + 48, right = W - Math.max(40, W * 0.05);
+      const top = 12, bottom = sideEl.getBoundingClientRect().top - r.top - 40;   // stay above the hint and "all projects"
+      cx = (left + right) / 2; cy = (top + bottom) / 2;
+      R = Math.min((right - left) / 2, (bottom - top) / 2) / 1.45;
+    }
+    base = R * 0.65;
+    nodes.forEach(sizeNode);
+  }
+  function sizeNode(n) {                         // equal area for every thumbnail, whatever its shape
+    if (!base) return;
+    n.w = base * Math.sqrt(n.ar / 1.5); n.h = n.w / n.ar;
+    n.el.style.width = n.w + "px"; n.el.style.height = n.h + "px";
   }
 
-  const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
-  const ease = x => { x = clamp01(x); return 1 - Math.pow(1 - x, 3); };
-  const easeOutBack = x => { x = clamp01(x); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-
-  function drawPaint(p, t) {
-    const P = p.paint, prog = (t - p.z * 0.32) / BLOOM;
-    if (prog <= 0) return;
-    if (prog >= 1) { ctx.drawImage(P.cv, P.x0, P.y0, P.wU, P.hU); return; }
-    // the wash spreads from its root like wet pigment
-    if (!P.mask || P.mask.width !== P.cv.width || P.mask.height !== P.cv.height) {
-      P.mask = document.createElement("canvas"); P.mask.width = P.cv.width; P.mask.height = P.cv.height;
-    }
-    const m = P.mask.getContext("2d"), k = P.cv.width / P.wU;
-    m.globalCompositeOperation = "copy"; m.drawImage(P.cv, 0, 0);
-    m.globalCompositeOperation = "destination-in";
-    const ox = (P.origin[0] - P.x0) * k, oy = (P.origin[1] - P.y0) * k, r = Math.max(1, ease(prog) * P.reach * 1.15 * k);
-    const g = m.createRadialGradient(ox, oy, r * 0.55, ox, oy, r);
-    g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
-    m.fillStyle = g; m.fillRect(0, 0, P.mask.width, P.mask.height);
-    ctx.drawImage(P.mask, P.x0, P.y0, P.wU, P.hU);
-  }
-
-  function pencil(widthPx, alpha) {
-    ctx.strokeStyle = graphite || "#FFFFFF"; ctx.lineWidth = widthPx / S;
-    const a = ctx.globalAlpha; ctx.globalAlpha = a * alpha; ctx.stroke(); ctx.globalAlpha = a;
-  }
-  function partialLine(pts, cum, len) {
-    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let i = 1; i < pts.length; i++) {
-      if (cum[i] <= len) ctx.lineTo(pts[i][0], pts[i][1]);
-      else { const q = pts[i - 1], p = pts[i], f = (len - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); ctx.lineTo(q[0] + (p[0] - q[0]) * f, q[1] + (p[1] - q[1]) * f); return; }
-    }
-  }
-  function pencilRing(x, y, rPx, seed, k = 1) {
-    const r = rPx / S * k; if (r <= 0) return;
-    ctx.beginPath();
-    for (let i = 0; i <= 16; i++) {
-      const a = seed + i / 14 * TAU, rr = r * (1 + 0.1 * Math.sin(i * 1.9 + seed * 7));
-      i ? ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-    }
-    pencil(1.1, 0.85);
-  }
-  function hatch(x, y, w, h, gapPx, alpha) {
-    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-    ctx.beginPath(); const gap = gapPx / S;
-    for (let s = -h; s < w + h; s += gap) { ctx.moveTo(x + s, y + h); ctx.lineTo(x + s + h, y); }
-    pencil(0.7, alpha); ctx.restore();
-  }
-
-  function drawChip(c, t) {
-    const a = clamp01((t - c.t0) / 0.6);
-    if (a <= 0) return;
-    ctx.save(); ctx.globalAlpha *= a;
-    ctx.beginPath();
-    for (const y of c.pins) { ctx.moveTo(c.cx + c.w / 2, y); ctx.lineTo(c.pinX + 0.004, y); ctx.moveTo(c.cx - c.w / 2, y); ctx.lineTo(-c.pinX - 0.004, y); }
-    pencil(1.3, 0.9);
-    const x = c.cx - c.w / 2, y = c.cy - c.h / 2, o = 0.004;
-    // sketched rectangle with overshooting corners
-    ctx.beginPath();
-    ctx.moveTo(x - o, y); ctx.lineTo(x + c.w + o * 0.5, y + 0.001);
-    ctx.moveTo(x + c.w, y - o); ctx.lineTo(x + c.w - 0.001, y + c.h + o);
-    ctx.moveTo(x + c.w + o * 0.6, y + c.h); ctx.lineTo(x - o, y + c.h - 0.001);
-    ctx.moveTo(x, y + c.h + o * 0.4); ctx.lineTo(x + 0.001, y - o);
-    pencil(1.25, 0.9);
-    hatch(x, y, c.w, c.h, 3.2, 0.55);
-    pencilRing(x + 0.012, y + 0.012, 2, c.seed * 10);
-    ctx.restore();
-  }
-
-  function drawTrace(tr, t) {
-    const e = t - tr.delay; if (e <= 0) return;
-    const L = Math.min(tr.total, e * SPEED), frac = L / tr.total;
-    const [a, b] = tr.passes;
-    partialLine(a.pts, a.cum, frac * a.cum[a.cum.length - 1]); pencil(3.2, 0.16); pencil(1.2, 0.8);
-    partialLine(b.pts, b.cum, frac * b.cum[b.cum.length - 1]); pencil(0.8, 0.35);
-    if (tr.startVia) pencilRing(tr.pts[0][0], tr.pts[0][1], 2.4, tr.padSeed);
-    tr.vias.forEach((k, i) => { if (tr.cum[k] <= L) pencilRing(tr.pts[k][0], tr.pts[k][1], 2.1, tr.viaSeeds[i]); });
-    for (const c of tr.comps) if (tr.cum[c.at] <= L) {
-      const k = easeOutBack((L - tr.cum[c.at]) / SPEED / 0.3), u = 1 / S;
-      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.ang); ctx.scale(k, k);
-      ctx.beginPath(); ctx.rect(-6 * u, -3 * u, 12 * u, 6 * u); pencil(1, 0.9);
-      hatch(-6 * u, -3 * u, 3 * u, 6 * u, 1.6, 0.8); hatch(3 * u, -3 * u, 3 * u, 6 * u, 1.6, 0.8);
-      ctx.restore();
-    }
-    if (e * SPEED >= tr.total) {
-      const k = easeOutBack((e * SPEED - tr.total) / SPEED / 0.28);
-      const p = tr.pts[tr.pts.length - 1];
-      if (tr.pad === "round") { pencilRing(p[0], p[1], 3.4, tr.padSeed, k); pencilRing(p[0], p[1], 1.4, tr.padSeed + 2, k); }
-      else {
-        const s = 3.2 * k / S;
-        ctx.beginPath(); ctx.rect(p[0] - s, p[1] - s, s * 2, s * 2); pencil(1, 0.9);
-        hatch(p[0] - s, p[1] - s, s * 2, s * 2, 1.4, 0.9);
-      }
-    }
+  function project([x, y, z]) {
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+    const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+    const s = D / (D - z2), k = R * s * ie;
+    return [cx + x1 * k, cy + y2 * k, z2, s];
   }
 
   function render() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    if (!scene) return;
-    ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * CX, dpr * CY);
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    const d = scene.duration;
-    ctx.globalAlpha = outAlpha;
-    // all washes first, glazed over each other like real pigment
-    ctx.globalCompositeOperation = "multiply";
-    for (const z of scene.layers) for (const p of scene.parts) if (p.z === z) drawPaint(p, t);
-    ctx.globalCompositeOperation = "source-over";
-    // then the pencil layer on top
-    for (const z of scene.layers) {
-      for (const c of scene.chips) if (c.z === z) drawChip(c, t);
-      for (const tr of scene.traces) if (tr.z === z) drawTrace(tr, t);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = INK;
+    for (const ring of rings) for (const p of ring) {
+      const [x, y, z, s] = project(p);
+      ctx.globalAlpha = (0.08 + 0.22 * (z + 1) / 2) * ie;
+      ctx.beginPath(); ctx.arc(x, y, 0.9 * s, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const n of nodes) {
+      const [x, y, z, s] = project(n.p);
+      n.x = x; n.y = y; n.z = z; n.s = s;
+      const depth = (z + 1) / 2;
+      let o = (0.72 + 0.28 * depth) * Math.min(1, ie * 1.4);
+      if (hover && n.cat !== hover.cat) o *= 0.45;
+      n.el.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${s * (0.6 + 0.4 * ie)})`;
+      n.el.style.opacity = o.toFixed(3);
+      n.el.style.zIndex = n === hover ? 999 : Math.round(depth * 500);
+    }
+    if (hover) {                                   // dotted threads to the rest of its category
+      ctx.globalAlpha = 0.75; ctx.strokeStyle = ROSE; ctx.lineWidth = 1.2; ctx.lineCap = "round";
+      ctx.setLineDash([0.5, 5]);
+      for (const n of nodes) if (n !== hover && n.cat === hover.cat) {
+        ctx.beginPath(); ctx.moveTo(hover.x, hover.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      const half = hover.h * hover.s / 2, below = hover.y + half + 10 < H - 160;   // near the bottom edge: title goes above
+      label.style.transform = `translate3d(${hover.x}px,${below ? hover.y + half + 10 : hover.y - half - 10}px,0) translate(-50%,${below ? 0 : -100}%)`;
     }
     ctx.globalAlpha = 1;
   }
 
-  // ---------- state & UI ----------
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let idx = 0, scene = null, t = 0, dirty = true, last = performance.now();
-  let pending = null, outT = 0, outAlpha = 1;
-  const OUT = 0.45;
-  const stage = document.getElementById("stage");
-  const specNo = document.getElementById("specNo"), specName = document.getElementById("specName"), specMeta = document.getElementById("specMeta");
-  const pad2 = n => String(n).padStart(2, "0");
-
-  function go(i) {
-    idx = (i + SPECIMENS.length) % SPECIMENS.length;
-    scene = build(idx, Math.floor(Math.random() * 1e9));
-    t = reduced ? scene.traceEnd : 0; outAlpha = 1;
-    const s = scene.spec;
-    specNo.textContent = `No. ${pad2(idx + 1)} / ${pad2(SPECIMENS.length)} · ${s.order}`;
-    specName.textContent = s.latin;
-    specMeta.textContent = `${s.common} · ${scene.traces.length} traces`;
-    stage.setAttribute("aria-label", `${s.common} in watercolor with a pencil circuit. Click to switch insect.`);
-    dirty = true;
+  function setHover(n) {
+    if (n === hover) return;
+    hover = n;
+    globe.classList.toggle("is-hover", !!n);
+    for (const m of nodes) { m.el.classList.toggle("rel", !!n && m.cat === n.cat); m.el.classList.toggle("on", m === n); }
+    label.textContent = n ? n.title : "";
+    catOut.textContent = n ? `${n.catName} · ${byCat.get(n.cat).total}` : "";
+    catOut.hidden = !n;
   }
-  function next() {
-    if (pending !== null) return;
-    if (reduced) { go(idx + 1); return; }
-    pending = idx + 1; outT = 0;
-  }
-  stage.addEventListener("click", next);
+  const nodeAt = t => { const el = t.closest && t.closest(".gnode"); return el ? nodes.find(n => n.el === el) : null; };
 
+  // ---- input ----
+  globe.addEventListener("pointerover", e => { if (fine && !drag) setHover(nodeAt(e.target)); });
+  globe.addEventListener("pointerleave", () => { if (fine && !drag) setHover(null); });
+  globe.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), node: nodeAt(e.target), moved: false, id: e.pointerId };
+    vy = vp = 0;
+  });
+  globe.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
+      drag.moved = true; globe.classList.add("is-drag");
+      try { globe.setPointerCapture(e.pointerId); } catch {}
+      if (fine) setHover(null);
+    }
+    if (!drag.moved) return;
+    const now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
+    const k = 2.4 / Math.max(240, R * 2);
+    yaw += dx * k; vy = dx * k / dt;
+    if (e.pointerType !== "touch") { pitch = Math.max(-0.9, Math.min(0.9, pitch + dy * k)); vp = dy * k / dt; }
+    drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; globe.classList.remove("is-drag");
+    if (d.moved || e.type === "pointercancel") return;
+    const n = d.node;
+    if (!n) { if (!fine) setHover(null); return; }
+    if (!fine && hover !== n) { setHover(n); return; }   // touch: first tap shows, second tap opens
+    n.link.click();
+  }
+  globe.addEventListener("pointerup", end);
+  globe.addEventListener("pointercancel", end);
+
+  // ---- loop ----
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (pending !== null) {
-      outT += dt; outAlpha = 1 - clamp01(outT / OUT); dirty = true;
-      if (outT >= OUT) { const n = pending; pending = null; go(n); }
-    } else if (scene && !reduced && t < scene.traceEnd + 0.5) { t += dt; dirty = true; }
-    if (dirty) { render(); dirty = false; }
+    if (!running) return;
+    if (intro < 1) { t0 ??= now; intro = Math.min(1, (now - t0) / 1600); ie = 1 - Math.pow(1 - intro, 3); }
+    if (!drag) {
+      vy *= Math.pow(0.04, dt); vp *= Math.pow(0.04, dt);
+      yaw += (vy + (hover ? 0 : SPIN)) * dt;
+      pitch = Math.max(-0.9, Math.min(0.9, pitch + vp * dt));
+      if (Math.abs(vp) < 0.02) pitch += (-0.18 - pitch) * Math.min(1, dt * 0.6);
+    }
+    render();
     requestAnimationFrame(frame);
   }
-
-  window.addEventListener("resize", resize);
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
-  readTheme(); resize(); go(0);
+  function setRunning(on) {
+    if (on === running) return;
+    running = on;
+    for (const n of nodes) if (n.media.tagName === "VIDEO") on ? n.media.play().catch(() => {}) : n.media.pause();
+    if (on) { last = performance.now(); requestAnimationFrame(frame); }
+  }
+  if (window.IntersectionObserver) {
+    let onScreen = true;
+    new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; setRunning(onScreen && !document.hidden); }).observe(hero);
+    document.addEventListener("visibilitychange", () => setRunning(onScreen && !document.hidden));
+  }
+  new ResizeObserver(resize).observe(globe);
+  if (document.fonts) document.fonts.ready.then(resize);   // the intro's width changes once its fonts load
+  resize(); render();
   requestAnimationFrame(frame);
 })();
 </script>
@@ -1593,7 +1211,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     dlg.addEventListener("close", () => {
       document.body.classList.remove("g-open");
       dlg.querySelectorAll("video").forEach(v => v.pause());
-      a.focus();
+      a.focus({ preventScroll: true });
     });
   });
 
