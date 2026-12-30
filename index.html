@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jana Yan · Product Designer</title>
 <meta name="description" content="Jana Yan is a product designer who designs and builds digital tools, with a background in studio art and computer science.">
+<!-- Link preview: what Messages, LinkedIn, Slack etc. show when the site is shared. Image is 2400x1260. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jana Yan">
+<meta property="og:url" content="https://portfolio.jana-yan.com/">
+<meta property="og:title" content="Jana Yan · Product Designer">
+<meta property="og:description" content="I design and build digital products that make creative work simpler and more enjoyable.">
+<meta property="og:image" content="https://portfolio.jana-yan.com/share.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Jana Yan, Product Designer and Artist, beside a floating oval of project screenshots and posters">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Syne+Mono&display=swap">
@@ -59,6 +72,7 @@ a { color: inherit; text-decoration: none; }
 .globe-nodes { position: absolute; inset: 0; }
 .gnode { position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; will-change: transform; transition: filter .25s ease; }
 .gnode img, .gnode video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; background: var(--rule); }
+.gnode.app img, .gnode.app video { border-radius: inherit; box-shadow: 0 0 0 1px rgba(43, 40, 46, .07), 0 8px 24px rgba(43, 40, 46, .13); }
 .globe.is-hover .gnode:not(.rel) { filter: blur(5px); }
 .globe.is-drag .gnode { cursor: grabbing; }
 .globe-title { position: absolute; left: 0; top: 0; z-index: 1000; pointer-events: none; white-space: nowrap; font: 400 14px/1.2 var(--mono); color: var(--ink); background: color-mix(in srgb, var(--paper) 85%, transparent); padding: 3px 6px; border-radius: 3px; }
@@ -75,7 +89,7 @@ a { color: inherit; text-decoration: none; }
 @media (hover: none) { .h-tap { display: inline; } .h-click { display: none; } }
 @media (max-width: 900px) {
   .hero { height: auto; min-height: 0; max-height: none; overflow: visible; }
-  .globe { position: relative; height: min(118vw, 74svh); }
+  .globe { position: relative; height: min(90vw, 74svh); }
   .hero-in { height: auto; display: grid; justify-content: stretch; padding-block: 0 24px; margin-top: -12px; }
   .hero-side { justify-items: start; text-align: left; }
 }
@@ -328,7 +342,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     <section class="cat" id="design" aria-labelledby="design-h">
       <header class="cat-head"><span class="cat-no">01</span><h2 id="design-h">Product / Web Design</h2><span class="cat-count">6 projects</span></header>
       <div class="grid grid--feature">
-      <article class="card">
+      <article class="card" data-corner="0.04">
         <!-- Case study page: sortrat/index.html -->
         <a class="link" href="sortrat/">
           <figure><img src="sortrat/cover.jpg" width="1800" height="1200" loading="lazy" alt="SortRat's Where does this file belong? prompt, with a line-drawn rat peeking over a file card, on a soft pastel background"></figure>
@@ -337,7 +351,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
           <p>a little rat that pops up when a file lands on your Desktop and asks where it belongs, built from research with 17 designers</p>
         </a>
       </article>
-      <article class="card">
+      <article class="card" data-corner="0.016">
         <!-- Case study page: tack/index.html (the older in-page <dialog id="g-tack"> below is no longer linked) -->
         <a class="link" href="tack/">
           <figure><video class="cover-video" src="tack/cover.mp4" poster="tack/cover-poster.jpg" width="1800" height="1200" muted loop playsinline preload="none" aria-label="Demo of Tack: a photo is dragged into place on a research board, a handwritten note is added, then the view zooms in on an image's source credit"></video></figure>
@@ -346,7 +360,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
           <p>a canvas for visual research: boards of images, links and notes, where every image keeps its source and the day you found it</p>
         </a>
       </article>
-      <article class="card">
+      <article class="card" data-corner="0.135">
         <!-- Case study page: gallery-guide/index.html (clickable prototype: gallery-guide/prototype/) -->
         <a class="link" href="gallery-guide/">
           <figure><video class="cover-video" src="gallery-guide/cover.mp4" poster="gallery-guide/cover-poster.jpg" width="1800" height="1200" muted loop playsinline preload="none" aria-label="Demo of the Gallery Guide prototype: the gallery home page, the camera finding a sculpture, its artwork page with the audio guide, then the artist and process tabs"></video></figure>
@@ -355,7 +369,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
           <p>a phone guide for the WashU Sam Fox School Gallery: point your camera at an artwork to hear about it, meet the artist and see how it was made</p>
         </a>
       </article>
-      <article class="card">
+      <article class="card" data-corner="0.016">
         <a class="link" href="https://janayan002.github.io/memory-book/" target="_blank" rel="noopener">
           <figure><video class="cover-video" src="memory-book/cover.mp4" poster="memory-book/cover-poster.jpg" width="1800" height="1200" muted loop playsinline preload="none" aria-label="Demo of Memory Book: a kitchen chair, a brass key and a kettle are each added with a picture and a short memory, then the finished book opens to its index and turns through the pages"></video></figure>
           <span class="tag">web app · 2026</span>
@@ -363,7 +377,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
           <p>a book for the things you keep: photograph an object, write down why it matters, and it becomes a page, slightly out of focus like a memory</p>
         </a>
       </article>
-      <article class="card">
+      <article class="card" data-corner="0.016">
         <a class="link" href="https://pigeon-five-theta.vercel.app" target="_blank" rel="noopener">
           <figure><video class="cover-video" src="pigeon/cover.mp4" poster="pigeon/cover-poster.jpg" width="1800" height="1200" muted loop playsinline preload="none" aria-label="Demo of Pigeon: a letter from Jana in St. Louis to Mom in Qingdao is written and released, then the pigeon flies the whole route across the map"></video></figure>
           <span class="tag">web app · 2026</span>
@@ -371,7 +385,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
           <p>letters that take their time: each one flies at a homing pigeon’s pace along a real route and stays sealed until it lands</p>
         </a>
       </article>
-      <article class="card">
+      <article class="card" data-corner="0.016">
         <a class="link" href="https://pictureletter.vercel.app" target="_blank" rel="noopener">
           <figure><video class="cover-video" src="picture-letter/cover.mp4" poster="picture-letter/cover-poster.jpg" width="1800" height="1200" muted loop playsinline preload="none" aria-label="Demo of Picture Letter: the word Cat made of cat photos is changed to Bloom, the search to flowers and the font to a chunky one, then the letters refill with flower photos and shuffle"></video></figure>
           <span class="tag">web app · 2026</span>
@@ -751,9 +765,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
 </footer>
 
 <script>
-/* Landing globe: every project card below becomes a thumbnail on a slowly turning sphere.
+/* Landing globe: every project card below becomes a thumbnail on a slowly turning globe, stretched into a wide oval.
    Drag (or swipe sideways) to rotate; hover a project to see its title and the rest of its category;
-   click opens it exactly like its card. Thumbnails live in thumbs/ (the card image path with / turned into -). */
+   click opens it exactly like its card. Thumbnails live in thumbs/ (the card image path with / turned into -).
+   App thumbnails are cropped to the app window, without the cover's colored backdrop; data-corner on the card is
+   the window's corner radius as a share of its width. */
 (() => {
   const globe = document.getElementById("globe");
   if (!globe) return;
@@ -786,7 +802,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
       const w = +media.getAttribute("width") || 3, h = +media.getAttribute("height") || 2;
       const thumb = p => "thumbs/" + p.replace(/\//g, "-");
       list.push({ link, cat: sec.id, catName: name, title: card.querySelector("h3").textContent.trim(),
-        thumb: thumb(still), video: media.tagName === "VIDEO" ? thumb(media.getAttribute("src")) : null, ar: w / h });
+        thumb: thumb(still), video: media.tagName === "VIDEO" ? thumb(media.getAttribute("src")) : null, ar: w / h,
+        corner: +card.dataset.corner || 0 });
     });
     if (list.length) byCat.set(sec.id, { name, list, total: cards.length });
   });
@@ -798,17 +815,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * GOLD;
     n.p = [Math.cos(a) * r, y * 0.92, Math.sin(a) * r];
     n.el = document.createElement("div");
-    n.el.className = "gnode";
+    n.el.className = n.corner ? "gnode app" : "gnode";
     let media;
     if (n.video && !reduced) {
       media = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto", poster: n.thumb, src: n.video });
       media.setAttribute("muted", ""); media.setAttribute("playsinline", "");
-      media.addEventListener("loadedmetadata", () => {          // a cropped clip may have its own shape
-        if (media.videoWidth) { n.ar = media.videoWidth / media.videoHeight; sizeNode(n); }
-      });
     } else {
       media = new Image(); media.src = n.thumb; media.alt = ""; media.decoding = "async";
     }
+    const still = new Image();                                   // a cropped thumbnail has its own shape
+    still.onload = () => { n.ar = still.naturalWidth / still.naturalHeight; sizeNode(n); };
+    still.src = n.thumb;
     media.draggable = false;
     n.el.append(media); n.media = media;
     layer.append(n.el);
@@ -828,9 +845,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
   });
 
   // ---- state ----
-  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, base = 0;
+  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, base = 0;   // R = half the oval's height
   let yaw = 0.6, pitch = -0.18, vy = 0, vp = 0, intro = reduced ? 1 : 0, ie = intro;   // ie = eased intro
   let hover = null, drag = null, running = true, last = performance.now(), t0 = null;
+  const WIDE = 1.45;                          // how much wider than tall the oval is (1 = a circle)
   const D = 3.4, SPIN = reduced ? 0 : 0.07;   // camera distance (in radii), auto-spin rad/s
 
   function resize() {
@@ -838,20 +856,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     const narrow = W < 900;
-    if (narrow) { cx = W / 2; cy = H * 0.5; R = Math.min(W, H) * 0.34; }
+    if (narrow) { cx = W / 2; cy = H * 0.5; R = Math.min(W / 3.95, H / 2.9); }
     else {                                       // fit in the space to the right of the intro text
       const left = introEl.getBoundingClientRect().right - r.left + 48, right = W - Math.max(40, W * 0.05);
       const top = 12, bottom = sideEl.getBoundingClientRect().top - r.top - 40;   // stay above the hint and "all projects"
       cx = (left + right) / 2; cy = (top + bottom) / 2;
-      R = Math.min((right - left) / 2, (bottom - top) / 2) / 1.45;
+      R = Math.min((right - left) / 2 / (WIDE + 0.45), (bottom - top) / 2 / 1.45);
     }
-    base = R * 0.65;
+    base = R * 0.74;
     nodes.forEach(sizeNode);
   }
   function sizeNode(n) {                         // equal area for every thumbnail, whatever its shape
     if (!base) return;
     n.w = base * Math.sqrt(n.ar / 1.5); n.h = n.w / n.ar;
     n.el.style.width = n.w + "px"; n.el.style.height = n.h + "px";
+    if (n.corner) n.el.style.borderRadius = n.w * n.corner + "px";
   }
 
   function project([x, y, z]) {
@@ -859,7 +878,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
     const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
     const s = D / (D - z2), k = R * s * ie;
-    return [cx + x1 * k, cy + y2 * k, z2, s];
+    return [cx + x1 * k * WIDE, cy + y2 * k, z2, s];
   }
 
   function render() {
@@ -923,8 +942,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     }
     if (!drag.moved) return;
     const now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
-    const k = 2.4 / Math.max(240, R * 2);
-    yaw += dx * k; vy = dx * k / dt;
+    const k = 2.4 / Math.max(240, R * 2), kx = k / WIDE;
+    yaw += dx * kx; vy = dx * kx / dt;
     if (e.pointerType !== "touch") { pitch = Math.max(-0.9, Math.min(0.9, pitch + dy * k)); vp = dy * k / dt; }
     drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
   });
