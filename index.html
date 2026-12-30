@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jana Yan</title>
-<meta name="description" content="Jana Yan: studio art, design and creative technology.">
+<title>Jana Yan · Product Designer</title>
+<meta name="description" content="Jana Yan is a product designer who designs and builds digital tools, with a background in studio art and computer science.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Syne+Mono&display=swap">
@@ -12,7 +12,7 @@
 html, body { margin: 0; }
 [hidden] { display: none !important; }
 /* Layout: minimal paper page. Small name + nav header, a two-column landing (intro / live watercolor insect),
-   then the works index in four categories (Product / Web Design, Interactive Installations, Art Projects, Design Work),
+   then the works index in three categories (Product / Web Design, Interactive Installations, Design Work),
    each a staggered column grid of cards (title, one line, image), then a short About.
    Single light look on purpose: watercolor and white pencil only read on paper. */
 :root {
@@ -270,6 +270,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
   .cat-head { grid-template-columns: auto minmax(0, 1fr); }
   .cat-count { display: none; }
   .disc { font-size: 14px; }
+  .nav { gap: 15px; font-size: 13px; }
 }
 </style>
 </head>
@@ -278,7 +279,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#top">Jana Yan</a>
-    <nav class="nav" aria-label="Sections"><a href="#works">Works</a><a href="#about">About</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="#works">Works</a><a href="art/">Art</a><a href="resume/Jana_Yan_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="#about">About</a></nav>
   </div>
 </header>
 
@@ -292,10 +293,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     <div class="wrap hero-in">
       <div class="intro">
       <h1>Jana Yan</h1>
-      <p class="disc"><strong>Creative Product Designer</strong><span>\</span><strong>Creative Technologist</strong><span>\</span><strong>Studio Artist</strong></p>
-      <p class="lede">I design products and websites, and I build interactive installations that use sensors and motors to respond to the people around them. All of it grows out of a studio art practice in painting and sculpture.</p>
+      <p class="disc"><strong>Product Designer \ Artist</strong></p>
+      <p class="lede">I design and build small, thoughtful tools, like a Mac app that asks where your files belong and a canvas that remembers where every image came from. I also make interactive installations, so I think about how things feel to use, not only how they look.</p>
       <nav class="links" aria-label="Elsewhere">
-        <a href="https://www.instagram.com/madebyjanayan/" target="_blank" rel="noopener">instagram</a><a href="mailto:yanjana002@gmail.com">email</a><a href="resume/Jana_Yan_Resume.pdf" target="_blank" rel="noopener">resume</a><a href="https://www.linkedin.com/in/jana-yan-67105928a/" target="_blank" rel="noopener">linkedin</a>
+        <a href="resume/Jana_Yan_Resume.pdf" target="_blank" rel="noopener">resume</a><a href="https://www.linkedin.com/in/jana-yan-67105928a/" target="_blank" rel="noopener">linkedin</a><a href="mailto:yanjana002@gmail.com">email</a><a href="https://www.instagram.com/madebyjanayan/" target="_blank" rel="noopener">instagram</a>
       </nav>
       </div>
       <div class="hero-side">
@@ -308,7 +309,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
 
   <section class="works wrap" id="works" aria-label="Works">
     <!--
-      Projects are grouped into four categories; each <section class="cat"> has its own grid.
+      Projects are grouped into three categories (painting and sculpture live on art/index.html); each <section class="cat"> has its own grid.
       To add a project: copy one <article class="card"> into the category it belongs to and edit it.
       To move a project: cut its <article> and paste it into another category's <div class="grid">.
       (Update the counts in the jump nav and the category header when you add or move one.)
@@ -319,8 +320,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     <nav class="jump" aria-label="Project categories">
       <a href="#design">Product / Web Design <span>5</span></a>
       <a href="#installations">Interactive Installations <span>2</span></a>
-      <a href="#art">Art Projects <span>8</span></a>
       <a href="#graphic">Design Work <span>3</span></a>
+      <a href="art/">Art Projects <span>8 →</span></a>
     </nav>
 
     <section class="cat" id="design" aria-labelledby="design-h">
@@ -395,70 +396,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
       </div>
     </section>
 
-    <section class="cat" id="art" aria-labelledby="art-h">
-      <header class="cat-head"><span class="cat-no">03</span><h2 id="art-h">Art Projects</h2><span class="cat-count">8 projects</span></header>
-      <div class="grid">
-      <article class="card">
-        <a class="link" href="#g-streetrats" data-gallery="g-streetrats" aria-haspopup="dialog">
-          <h3>Street Rats Can Be Angels Too</h3><span class="arrow">+</span>
-          <span class="tag">installation · 2026 · wood, fabric, Arduino, servo motors</span>
-          <figure><img src="art/streetrats/1.jpg" width="861" height="1148" loading="lazy" alt="Street Rats Can Be Angels Too"></figure>
-        </a>
-      </article>
-      <article class="card">
-        <a class="link" href="#g-remaining" data-gallery="g-remaining" aria-haspopup="dialog">
-          <h3>Her body was here before I found it</h3><span class="arrow">+</span>
-          <span class="tag">installation · 2026 · metal, plaster, spray foam, fabric, wire, silicone</span>
-          <figure><img src="art/remaining/1.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it"></figure>
-        </a>
-      </article>
-      <article class="card">
-        <a class="link" href="#g-mom" data-gallery="g-mom" aria-haspopup="dialog">
-          <h3>Things That I Stole From Mom</h3><span class="arrow">+</span>
-          <span class="tag">installation · 2025 · wood, fabric, ink, paper</span>
-          <figure><img src="art/mom/1.jpg" width="1243" height="1800" loading="lazy" alt="Things That I Stole From Mom"></figure>
-        </a>
-      </article>
-      <article class="card">
-        <a class="link" href="#g-sleeping2" data-gallery="g-sleeping2" aria-haspopup="dialog">
-          <h3>Sleeping Space #2</h3><span class="arrow">+</span>
-          <span class="tag">painting</span>
-          <figure><img src="art/sleeping2/1.jpg" width="1800" height="1361" loading="lazy" alt="Sleeping Space #2"></figure>
-        </a>
-      </article>
-      <article class="card">
-        <a class="link" href="#g-refraction1" data-gallery="g-refraction1" aria-haspopup="dialog">
-          <h3>Refraction #1</h3><span class="arrow">+</span>
-          <span class="tag">painting · 2026 · oil on canvas</span>
-          <figure><img src="art/refraction1/1.jpg" width="1600" height="1279" loading="lazy" alt="Refraction #1"></figure>
-        </a>
-      </article>
-      <article class="card">
-        <a class="link" href="#g-refraction2" data-gallery="g-refraction2" aria-haspopup="dialog">
-          <h3>Refraction #2</h3><span class="arrow">+</span>
-          <span class="tag">painting · 2026 · oil on canvas</span>
-          <figure><img src="art/refraction2/1.jpg" width="1600" height="1280" loading="lazy" alt="Refraction #2"></figure>
-        </a>
-      </article>
-      <article class="card">
-        <a class="link" href="#g-counter" data-gallery="g-counter" aria-haspopup="dialog">
-          <h3>Messy Counter</h3><span class="arrow">+</span>
-          <span class="tag">painting</span>
-          <figure><img src="art/counter/1.jpg" width="1440" height="1800" loading="lazy" alt="Messy Counter"></figure>
-        </a>
-      </article>
-      <article class="card">
-        <a class="link" href="#g-forestpark" data-gallery="g-forestpark" aria-haspopup="dialog">
-          <h3>Trees at Forest Park</h3><span class="arrow">+</span>
-          <span class="tag">painting</span>
-          <figure><img src="art/forestpark/1.jpg" width="1800" height="1275" loading="lazy" alt="Trees at Forest Park"></figure>
-        </a>
-      </article>
-      </div>
-    </section>
-
     <section class="cat" id="graphic" aria-labelledby="graphic-h">
-      <header class="cat-head"><span class="cat-no">04</span><h2 id="graphic-h">Design Work</h2><span class="cat-count">3 projects</span></header>
+      <header class="cat-head"><span class="cat-no">03</span><h2 id="graphic-h">Design Work</h2><span class="cat-count">3 projects</span></header>
       <div class="grid">
       <article class="card">
         <a class="link" href="#g-4squares" data-gallery="g-4squares" aria-haspopup="dialog">
@@ -489,25 +428,26 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
     <div class="about-grid">
       <div class="about-text">
         <h2>About</h2>
-        <p>I'm an artist from Qingdao, now a senior at Washington University in St. Louis, studying studio art and computer science side by side.</p>
-        <p>I build with wood, metal, felt and plaster, then add sensors and motors, so a piece can notice someone walking past, holding it or stepping on it. Lately I keep coming back to signals, distance and living between two places.</p>
+        <p>I'm a product designer from Qingdao, now a senior at Washington University in St. Louis, studying studio art and computer science with a minor in human-computer interaction.</p>
+        <p>My projects usually start with a small, real frustration: files piling up on a desktop, or a reference image whose source is lost. I talk to people, sketch, and then build working versions so I can see what holds up in use.</p>
+        <p>I also make installations with sensors and motors that respond when someone walks past or touches them.</p>
       </div>
       <div class="facts">
         <div>
           <h3>Education</h3>
-          <ul><li><b>WashU, Sam Fox School</b><br>BFA Studio Art, Computer Science; minor in HCI</li></ul>
+          <ul><li><b>WashU, Sam Fox School</b><br>BFA Studio Art, Computer Science; minor in HCI<br>Graduating May 2027</li></ul>
         </div>
         <div>
           <h3>Experience</h3>
           <ul>
-            <li><b>Anderson Ranch Arts Center</b><br>Painting &amp; Printmaking Intern, 2026</li>
             <li><b>Lunar New Year Festival</b><br>Webmaster</li>
-            <li><b>Gallery Assistant</b><br>Curating and installing</li>
+            <li><b>WashU Robotics Club</b><br>Design Chair</li>
+            <li><b>WashU Student Affairs</b><br>Student Graphic Designer</li>
           </ul>
         </div>
         <div>
           <h3>Open to</h3>
-          <ul><li>Art teaching, art administration, commissions and collaborations</li></ul>
+          <ul><li>Full-time product design and design engineering roles, starting after graduation in May 2027</li></ul>
         </div>
         <div>
           <h3>Contact</h3>
@@ -741,83 +681,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding
       <video src="art/heart/video.mp4" controls muted loop playsinline preload="metadata" aria-label="I &lt;3 My Computer, video"></video>
       <img src="art/heart/2.jpg" width="1279" height="1706" loading="lazy" alt="I &lt;3 My Computer, photo 2">
       <img src="art/heart/3.jpg" width="960" height="1282" loading="lazy" alt="I &lt;3 My Computer, photo 3">
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-streetrats" aria-label="Street Rats Can Be Angels Too, all photos and video">
-    <div class="g-head wrap"><span>Street Rats Can Be Angels Too</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap">
-      <p class="g-meta">2026 · Wood, fabric, Arduino, servo motors</p>
-    </div>
-    <div class="g-items">
-      <img src="art/streetrats/1.jpg" width="861" height="1148" loading="lazy" alt="Street Rats Can Be Angels Too, photo 1">
-      <video src="art/streetrats/video.mp4" controls muted loop playsinline preload="metadata" aria-label="Street Rats Can Be Angels Too, video"></video>
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-remaining" aria-label="Her body was here before I found it, all photos">
-    <div class="g-head wrap"><span>Her body was here before I found it</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap">
-      <p class="g-meta">2026 · Metal, plaster, spray foam, fabric, wire, silicone</p>
-    </div>
-    <div class="g-items">
-      <img src="art/remaining/1.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it, photo 1">
-      <img src="art/remaining/2.jpg" width="1800" height="1350" loading="lazy" alt="Her body was here before I found it, photo 2">
-      <img src="art/remaining/3.jpg" width="1800" height="1350" loading="lazy" alt="Her body was here before I found it, photo 3">
-      <img src="art/remaining/4.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 4">
-      <img src="art/remaining/5.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 5">
-      <img src="art/remaining/6.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it, photo 6">
-      <img src="art/remaining/7.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 7">
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-mom" aria-label="Things That I Stole From Mom, all photos">
-    <div class="g-head wrap"><span>Things That I Stole From Mom</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap">
-      <p class="g-meta">2025 · Wood, fabric, ink, paper</p>
-    </div>
-    <div class="g-items">
-      <img src="art/mom/1.jpg" width="1243" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 1">
-      <img src="art/mom/2.jpg" width="1353" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 2">
-      <img src="art/mom/3.jpg" width="1333" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 3">
-      <img src="art/mom/4.jpg" width="1800" height="1350" loading="lazy" alt="Things That I Stole From Mom, photo 4">
-      <img src="art/mom/5.jpg" width="1136" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 5">
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-sleeping2" aria-label="Sleeping Space #2, all photos">
-    <div class="g-head wrap"><span>Sleeping Space #2</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap"></div>
-    <div class="g-items">
-      <img src="art/sleeping2/1.jpg" width="1800" height="1361" loading="lazy" alt="Sleeping Space #2, photo 1">
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-refraction1" aria-label="Refraction #1, all photos">
-    <div class="g-head wrap"><span>Refraction #1</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap">
-      <p class="g-meta">2026 · Oil on canvas</p>
-    </div>
-    <div class="g-items">
-      <img src="art/refraction1/1.jpg" width="1600" height="1279" loading="lazy" alt="Refraction #1, photo 1">
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-refraction2" aria-label="Refraction #2, all photos">
-    <div class="g-head wrap"><span>Refraction #2</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap">
-      <p class="g-meta">2026 · Oil on canvas</p>
-    </div>
-    <div class="g-items">
-      <img src="art/refraction2/1.jpg" width="1600" height="1280" loading="lazy" alt="Refraction #2, photo 1">
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-counter" aria-label="Messy Counter, all photos">
-    <div class="g-head wrap"><span>Messy Counter</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap"></div>
-    <div class="g-items">
-      <img src="art/counter/1.jpg" width="1440" height="1800" loading="lazy" alt="Messy Counter, photo 1">
-    </div>
-  </dialog>
-  <dialog class="gallery" id="g-forestpark" aria-label="Trees at Forest Park, all photos">
-    <div class="g-head wrap"><span>Trees at Forest Park</span><button class="g-close" type="button">close ×</button></div>
-    <div class="g-text wrap"></div>
-    <div class="g-items">
-      <img src="art/forestpark/1.jpg" width="1800" height="1275" loading="lazy" alt="Trees at Forest Park, photo 1">
     </div>
   </dialog>
   <dialog class="gallery" id="g-4squares" aria-label="How to Play 4 Squares, all photos">

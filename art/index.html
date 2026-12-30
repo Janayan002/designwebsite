@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art · Jana Yan</title>
+<meta name="description" content="Painting, sculpture and installation by Jana Yan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Syne+Mono&display=swap">
+<style>
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --ink: #2B282E;
+  --soft: #5E5862;
+  --muted: #9C948B;
+  --rule: #EFEBE3;
+  --rose: #D97A9E;
+  --pink: #F2A6C0;
+  --green: #A3D4AE;
+  --yellow: #D8E59A;
+  --blue: #9BD3C2;
+  --lilac: #E7AFD0;
+  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --mono: "Syne Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+header, main, footer { position: relative; z-index: 1; }
+.wrap {
+  margin: 0 auto; max-width: 1400px;
+  padding-left: max(clamp(28px, 6vw, 112px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(28px, 6vw, 112px), env(safe-area-inset-right, 0px));
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: color-mix(in srgb, var(--pink) 45%, transparent); }
+:focus-visible { outline: 1.5px dashed var(--rose); outline-offset: 4px; }
+
+/* header */
+.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 40px 0; }
+.brand { font: 400 20px/1 var(--mono); letter-spacing: 0.02em; }
+.nav { display: flex; gap: 26px; font: 400 14px/1 var(--mono); }
+.nav a:hover, .links a:hover { color: var(--rose); }
+
+/* works */
+.works { padding-block: 56px 40px; }
+.jump { display: flex; flex-wrap: wrap; gap: 12px 30px; font: 400 14px/1.3 var(--mono); color: var(--soft); }
+.jump a { border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.jump a:hover { color: var(--rose); }
+.jump span { color: var(--muted); padding-left: .3em; }
+.jump a:hover span { color: inherit; }
+.cat { margin-top: 88px; scroll-margin-top: 24px; }
+.jump + .cat { margin-top: 64px; }
+.cat-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 20px; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: 52px; }
+.cat-head h2 { margin: 0; font: 400 clamp(34px, 4.2vw, 58px)/1.02 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
+.cat-no, .cat-count { font: 400 13px/1 var(--mono); color: var(--muted); }
+.cat-no { color: var(--rose); }
+.grid { display: flex; gap: 0 clamp(28px, 4.2vw, 80px); align-items: flex-start; }
+.col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 76px; }
+.card { min-width: 0; display: block; }
+.card h3 { margin: 0; font: 400 clamp(22px, 1.75vw, 27px)/1.2 var(--mono); letter-spacing: 0.01em; text-wrap: balance; }
+.card p { margin: 12px 0 0; font-size: 17px; line-height: 1.45; max-width: 36ch; }
+.card .tag { display: block; margin-top: 6px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
+.card figure { margin: 20px 0 0; position: relative; width: 100%; background: color-mix(in srgb, var(--rule) 50%, var(--paper)); overflow: hidden; }
+.card figure canvas, .card figure img, .card figure video { display: block; width: 100%; height: auto; }
+.card a.link h3 { display: inline; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+.card a.link:hover h3 { background-size: 100% 1px; }
+.card a.link .arrow { font: 400 18px/1 var(--mono); color: var(--rose); margin-left: 6px; }
+.card a.link figure { transition: opacity .2s; }
+.card a.link:hover figure { opacity: .9; }
+
+/* project gallery overlay */
+.gallery { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.gallery::backdrop { background: var(--paper); }
+.g-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 24px 18px; font: 400 15px/1 var(--mono); background: color-mix(in srgb, var(--paper) 92%, transparent); }
+.g-close { font: inherit; color: var(--soft); background: none; border: 0; padding: 0; cursor: pointer; }
+.g-close:hover { color: var(--rose); }
+.g-text { max-width: 1200px; padding-block: 8px 20px; }
+.g-text:empty { display: none; }
+.g-text p { margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; max-width: 38em; }
+.g-text p + p { margin-top: 14px; }
+.g-text .g-meta { font: 400 13px/1.5 var(--mono); color: var(--muted); }
+.g-items { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 12px clamp(28px, 6vw, 112px) 80px; }
+.g-items img, .g-items video { display: block; width: 100%; max-width: 1200px; height: auto; max-height: 86svh; object-fit: contain; background: color-mix(in srgb, var(--rule) 50%, var(--paper)); }
+body.g-open { overflow: hidden; }
+
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 24px 34px; font: 400 13px/1.4 var(--mono); color: var(--muted); }
+
+/* art page intro */
+.art-intro { padding-block: 72px 0; }
+h1 { margin: 0; font: 400 clamp(40px, 4.2vw, 58px)/1 var(--serif); letter-spacing: -0.02em; }
+.art-intro p { margin: 18px 0 0; max-width: 36em; font-size: 19px; line-height: 1.45; color: var(--soft); }
+@media (max-width: 900px) { .col { gap: 56px; } }
+@media (max-width: 480px) {
+  .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .nav { gap: 15px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<!-- Art projects. Each card opens the <dialog> with the matching id. Photos sit in the folders next to this file. -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="../">Jana Yan</a>
+    <nav class="nav" aria-label="Sections"><a href="../#works">Works</a><a href="./" aria-current="page">Art</a><a href="../resume/Jana_Yan_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="../#about">About</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="art-intro wrap">
+    <h1>Art Projects</h1>
+    <p>I build with wood, metal, felt and plaster, then add sensors and motors, so a piece can notice someone walking past, holding it or stepping on it. Lately I keep coming back to signals, distance and living between two places.</p>
+  </section>
+  <section class="works wrap" aria-label="Art projects">
+      <div class="grid">
+      <article class="card">
+        <a class="link" href="#g-streetrats" data-gallery="g-streetrats" aria-haspopup="dialog">
+          <h3>Street Rats Can Be Angels Too</h3><span class="arrow">+</span>
+          <span class="tag">installation · 2026 · wood, fabric, Arduino, servo motors</span>
+          <figure><img src="streetrats/1.jpg" width="861" height="1148" loading="lazy" alt="Street Rats Can Be Angels Too"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-remaining" data-gallery="g-remaining" aria-haspopup="dialog">
+          <h3>Her body was here before I found it</h3><span class="arrow">+</span>
+          <span class="tag">installation · 2026 · metal, plaster, spray foam, fabric, wire, silicone</span>
+          <figure><img src="remaining/1.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-mom" data-gallery="g-mom" aria-haspopup="dialog">
+          <h3>Things That I Stole From Mom</h3><span class="arrow">+</span>
+          <span class="tag">installation · 2025 · wood, fabric, ink, paper</span>
+          <figure><img src="mom/1.jpg" width="1243" height="1800" loading="lazy" alt="Things That I Stole From Mom"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-sleeping2" data-gallery="g-sleeping2" aria-haspopup="dialog">
+          <h3>Sleeping Space #2</h3><span class="arrow">+</span>
+          <span class="tag">painting</span>
+          <figure><img src="sleeping2/1.jpg" width="1800" height="1361" loading="lazy" alt="Sleeping Space #2"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-refraction1" data-gallery="g-refraction1" aria-haspopup="dialog">
+          <h3>Refraction #1</h3><span class="arrow">+</span>
+          <span class="tag">painting · 2026 · oil on canvas</span>
+          <figure><img src="refraction1/1.jpg" width="1600" height="1279" loading="lazy" alt="Refraction #1"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-refraction2" data-gallery="g-refraction2" aria-haspopup="dialog">
+          <h3>Refraction #2</h3><span class="arrow">+</span>
+          <span class="tag">painting · 2026 · oil on canvas</span>
+          <figure><img src="refraction2/1.jpg" width="1600" height="1280" loading="lazy" alt="Refraction #2"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-counter" data-gallery="g-counter" aria-haspopup="dialog">
+          <h3>Messy Counter</h3><span class="arrow">+</span>
+          <span class="tag">painting</span>
+          <figure><img src="counter/1.jpg" width="1440" height="1800" loading="lazy" alt="Messy Counter"></figure>
+        </a>
+      </article>
+      <article class="card">
+        <a class="link" href="#g-forestpark" data-gallery="g-forestpark" aria-haspopup="dialog">
+          <h3>Trees at Forest Park</h3><span class="arrow">+</span>
+          <span class="tag">painting</span>
+          <figure><img src="forestpark/1.jpg" width="1800" height="1275" loading="lazy" alt="Trees at Forest Park"></figure>
+        </a>
+      </article>
+      </div>
+  </section>
+
+  <dialog class="gallery" id="g-streetrats" aria-label="Street Rats Can Be Angels Too, all photos and video">
+    <div class="g-head wrap"><span>Street Rats Can Be Angels Too</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Wood, fabric, Arduino, servo motors</p>
+    </div>
+    <div class="g-items">
+      <img src="streetrats/1.jpg" width="861" height="1148" loading="lazy" alt="Street Rats Can Be Angels Too, photo 1">
+      <video src="streetrats/video.mp4" controls muted loop playsinline preload="metadata" aria-label="Street Rats Can Be Angels Too, video"></video>
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-remaining" aria-label="Her body was here before I found it, all photos">
+    <div class="g-head wrap"><span>Her body was here before I found it</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Metal, plaster, spray foam, fabric, wire, silicone</p>
+    </div>
+    <div class="g-items">
+      <img src="remaining/1.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it, photo 1">
+      <img src="remaining/2.jpg" width="1800" height="1350" loading="lazy" alt="Her body was here before I found it, photo 2">
+      <img src="remaining/3.jpg" width="1800" height="1350" loading="lazy" alt="Her body was here before I found it, photo 3">
+      <img src="remaining/4.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 4">
+      <img src="remaining/5.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 5">
+      <img src="remaining/6.jpg" width="1325" height="1800" loading="lazy" alt="Her body was here before I found it, photo 6">
+      <img src="remaining/7.jpg" width="1350" height="1800" loading="lazy" alt="Her body was here before I found it, photo 7">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-mom" aria-label="Things That I Stole From Mom, all photos">
+    <div class="g-head wrap"><span>Things That I Stole From Mom</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2025 · Wood, fabric, ink, paper</p>
+    </div>
+    <div class="g-items">
+      <img src="mom/1.jpg" width="1243" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 1">
+      <img src="mom/2.jpg" width="1353" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 2">
+      <img src="mom/3.jpg" width="1333" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 3">
+      <img src="mom/4.jpg" width="1800" height="1350" loading="lazy" alt="Things That I Stole From Mom, photo 4">
+      <img src="mom/5.jpg" width="1136" height="1800" loading="lazy" alt="Things That I Stole From Mom, photo 5">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-sleeping2" aria-label="Sleeping Space #2, all photos">
+    <div class="g-head wrap"><span>Sleeping Space #2</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap"></div>
+    <div class="g-items">
+      <img src="sleeping2/1.jpg" width="1800" height="1361" loading="lazy" alt="Sleeping Space #2, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-refraction1" aria-label="Refraction #1, all photos">
+    <div class="g-head wrap"><span>Refraction #1</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Oil on canvas</p>
+    </div>
+    <div class="g-items">
+      <img src="refraction1/1.jpg" width="1600" height="1279" loading="lazy" alt="Refraction #1, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-refraction2" aria-label="Refraction #2, all photos">
+    <div class="g-head wrap"><span>Refraction #2</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap">
+      <p class="g-meta">2026 · Oil on canvas</p>
+    </div>
+    <div class="g-items">
+      <img src="refraction2/1.jpg" width="1600" height="1280" loading="lazy" alt="Refraction #2, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-counter" aria-label="Messy Counter, all photos">
+    <div class="g-head wrap"><span>Messy Counter</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap"></div>
+    <div class="g-items">
+      <img src="counter/1.jpg" width="1440" height="1800" loading="lazy" alt="Messy Counter, photo 1">
+    </div>
+  </dialog>
+  <dialog class="gallery" id="g-forestpark" aria-label="Trees at Forest Park, all photos">
+    <div class="g-head wrap"><span>Trees at Forest Park</span><button class="g-close" type="button">close ×</button></div>
+    <div class="g-text wrap"></div>
+    <div class="g-items">
+      <img src="forestpark/1.jpg" width="1800" height="1275" loading="lazy" alt="Trees at Forest Park, photo 1">
+    </div>
+  </dialog>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Jana Yan</span><a href="#top">back to top ↑</a></div>
+</footer>
+
+<script>
+(() => {
+  document.querySelectorAll(".grid:not(.grid--feature)").forEach(grid => {
+    const cards = [...grid.querySelectorAll(".card")];
+    let cols = 0;
+    function layout() {
+      const w = grid.clientWidth, n = w >= 1080 ? 3 : w >= 640 ? 2 : 1;
+      if (n === cols) return; cols = n;
+      grid.innerHTML = "";
+      const cs = Array.from({ length: n }, () => { const d = document.createElement("div"); d.className = "col"; grid.appendChild(d); return d; });
+      cards.forEach((c, i) => cs[i % n].appendChild(c));
+    }
+    layout();
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(grid); else window.addEventListener("resize", layout);
+  });
+
+  // ---- project galleries: card link opens its <dialog>; Esc or the close button closes it ----
+  document.querySelectorAll("a[data-gallery]").forEach(a => {
+    const dlg = document.getElementById(a.dataset.gallery);
+    if (!dlg || !dlg.showModal) return;
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      dlg.showModal(); dlg.scrollTop = 0; document.body.classList.add("g-open");
+    });
+    dlg.querySelector(".g-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("close", () => {
+      document.body.classList.remove("g-open");
+      dlg.querySelectorAll("video").forEach(v => v.pause());
+      a.focus({ preventScroll: true });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
